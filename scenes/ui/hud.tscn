@@ -1,0 +1,109 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/hud.gd" id="1_sp1qy"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/heart_full.png" id="2_5ubx3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/heart_empty.png" id="3_j3f2n"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/logo.png" id="4_fs807"]
+
+[node name="Hud" type="VBoxContainer"]
+theme_override_constants/separation = 8
+script = ExtResource("1_sp1qy")
+heart_full = ExtResource("2_5ubx3")
+heart_empty = ExtResource("3_j3f2n")
+
+[node name="HeaderPanel" type="PanelContainer" parent="."]
+layout_mode = 2
+
+[node name="HeaderRow" type="HBoxContainer" parent="HeaderPanel"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Logo" type="TextureRect" parent="HeaderPanel/HeaderRow"]
+custom_minimum_size = Vector2(46, 46)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("4_fs807")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TitleBox" type="VBoxContainer" parent="HeaderPanel/HeaderRow"]
+layout_mode = 2
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="HeaderPanel/HeaderRow/TitleBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.203922, 0.827451, 0.6, 1)
+text = "BACK TO BASIC"
+
+[node name="SubtitleLabel" type="Label" parent="HeaderPanel/HeaderRow/TitleBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.580392, 0.639216, 0.721569, 1)
+text = "Protokol Restorasi Ayam Murni v1.0"
+
+[node name="Spacer" type="Control" parent="HeaderPanel/HeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ScoreBox" type="VBoxContainer" parent="HeaderPanel/HeaderRow"]
+layout_mode = 2
+
+[node name="ScoreCaption" type="Label" parent="HeaderPanel/HeaderRow/ScoreBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.580392, 0.639216, 0.721569, 1)
+text = "AYAM DIKIRIM"
+horizontal_alignment = 1
+
+[node name="ScoreLabel" type="Label" parent="HeaderPanel/HeaderRow/ScoreBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+theme_override_colors/font_color = Color(0.203922, 0.827451, 0.6, 1)
+text = "0"
+horizontal_alignment = 1
+
+[node name="LivesWrap" type="VBoxContainer" parent="HeaderPanel/HeaderRow"]
+layout_mode = 2
+
+[node name="LivesCaption" type="Label" parent="HeaderPanel/HeaderRow/LivesWrap"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.580392, 0.639216, 0.721569, 1)
+text = "INTEGRITAS LAB"
+horizontal_alignment = 1
+
+[node name="LivesBox" type="HBoxContainer" parent="HeaderPanel/HeaderRow/LivesWrap"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="SfxButton" type="Button" parent="HeaderPanel/HeaderRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 14
+text = "SFX: ON"
+
+[node name="PauseButton" type="Button" parent="HeaderPanel/HeaderRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 14
+text = "PAUSE [P]"
+
+[node name="ToastPanel" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ToastLabel" type="Label" parent="ToastPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.988235, 0.827451, 0.301961, 1)
+text = "Siap memulai shift..."
+horizontal_alignment = 1

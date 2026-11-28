@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="MutantType" load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/minigames/minigame_alchemy.tscn" id="1_5cjk0"]
+[ext_resource type="Script" path="res://scripts/data/mutant_type.gd" id="2_6at71"]
+[ext_resource type="Texture2D" path="res://assets/sprites/mutants/mutant_alchemy.png" id="3_2gibq"]
+
+[resource]
+script = ExtResource("2_6at71")
+id = "alchemy"
+display_name = "Ayam Beracun Ungu"
+module_name = "4. SERUM MIX"
+module_hint = "Campur tetesan kimia sesuai resep penawar."
+minigame_title = "MODUL 04: ANTIDOTE SERUM MIXER"
+minigame_description = "Teteskan cairan kimia sesuai urutan resep penawar!"
+minigame_scene = ExtResource("1_5cjk0")
+sprite = ExtResource("3_2gibq")
+accent_color = Color(0.133333, 0.827451, 0.933333, 1)

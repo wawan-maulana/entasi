@@ -1,0 +1,79 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/gameplay/game_controller.gd" id="1_wtwgq"]
+[ext_resource type="Resource" path="res://data/resources/game_config.tres" id="2_5tj7g"]
+[ext_resource type="PackedScene" path="res://scenes/objects/mutant.tscn" id="3_x87xn"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/factory_bg.png" id="4_yec5b"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="5_swyu5"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/factory_view.tscn" id="6_4tilh"]
+[ext_resource type="PackedScene" path="res://scenes/ui/monitor.tscn" id="7_dluju"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="8_td6nk"]
+[ext_resource type="PackedScene" path="res://scenes/ui/game_over.tscn" id="9_ot4ac"]
+
+[node name="Game" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_wtwgq")
+config = ExtResource("2_5tj7g")
+mutant_scene = ExtResource("3_x87xn")
+main_menu_scene = "res://scenes/main/main_menu.tscn"
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("4_yec5b")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="Content" type="VBoxContainer" parent="Margin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Hud" parent="Margin/Content" instance=ExtResource("5_swyu5")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="FactoryView" parent="Margin/Content" instance=ExtResource("6_4tilh")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="TipLabel" type="Label" parent="Margin/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.580392, 0.639216, 0.721569, 1)
+text = "Tips: klik AKSES MONITOR (atau tekan SPASI / ENTER) saat mutan berada di zona mesin tengah!"
+
+[node name="Legend" type="HBoxContainer" parent="Margin/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Monitor" parent="." instance=ExtResource("7_dluju")]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+
+[node name="PauseMenu" parent="." instance=ExtResource("8_td6nk")]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+
+[node name="GameOver" parent="." instance=ExtResource("9_ot4ac")]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
