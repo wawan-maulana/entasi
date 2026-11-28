@@ -1,8 +1,8 @@
 [gd_scene load_steps=4 format=3]
 
-[ext_resource type="Script" path="res://scripts/ui/game_over_screen.gd" id="1_ytmj7"]
+[ext_resource type="Script" path="res://scripts/ui/game_over_screen.gd" id="1_y410h"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5kdom"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4fk76"]
 content_margin_left = 24.0
 content_margin_top = 24.0
 content_margin_right = 24.0
@@ -18,7 +18,7 @@ corner_radius_top_right = 22
 corner_radius_bottom_right = 22
 corner_radius_bottom_left = 22
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0g5d1"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b82dk"]
 content_margin_left = 14.0
 content_margin_top = 14.0
 content_margin_right = 14.0
@@ -40,7 +40,7 @@ layout_mode = 3
 anchors_preset = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
-script = ExtResource("1_ytmj7")
+script = ExtResource("1_y410h")
 
 [node name="Dim" type="ColorRect" parent="."]
 layout_mode = 0
@@ -56,7 +56,7 @@ anchor_bottom = 1.0
 [node name="Panel" type="PanelContainer" parent="Center"]
 custom_minimum_size = Vector2(480, 0)
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_5kdom")
+theme_override_styles/panel = SubResource("StyleBoxFlat_4fk76")
 
 [node name="Box" type="VBoxContainer" parent="Center/Panel"]
 layout_mode = 2
@@ -80,7 +80,7 @@ autowrap_mode = 3
 
 [node name="ScorePanel" type="PanelContainer" parent="Center/Panel/Box"]
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_0g5d1")
+theme_override_styles/panel = SubResource("StyleBoxFlat_b82dk")
 
 [node name="ScoreBox" type="VBoxContainer" parent="Center/Panel/Box/ScorePanel"]
 layout_mode = 2

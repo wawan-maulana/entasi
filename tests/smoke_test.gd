@@ -48,7 +48,7 @@ func _run() -> void:
 		"res://scenes/gameplay/factory_view.tscn", "res://scenes/objects/mutant.tscn", "res://scenes/ui/hud.tscn",
 		"res://scenes/ui/monitor.tscn", "res://scenes/ui/pause_menu.tscn", "res://scenes/ui/game_over.tscn",
 		"res://scenes/ui/settings_panel.tscn", "res://data/resources/game_config.tres",
-		"res://data/resources/audio_library.tres", "res://data/resources/ui_theme.tres",
+		"res://data/resources/ui_theme.tres", "res://scenes/ui/legend_item.tscn", "res://scenes/minigames/dna_row.tscn",
 		"res://scenes/minigames/minigame_dna.tscn", "res://scenes/minigames/minigame_anatomy.tscn",
 		"res://scenes/minigames/minigame_rhythm.tscn", "res://scenes/minigames/minigame_alchemy.tscn",
 		"res://scenes/minigames/minigame_terminal.tscn",
@@ -56,10 +56,24 @@ func _run() -> void:
 	for p in paths:
 		_check(ResourceLoader.exists(p) and load(p) != null, "load " + p)
 
+	print("== 2b. Audit: tidak ada scene yang hanya berisi script")
+	for dir_path in ["res://scenes/main", "res://scenes/gameplay", "res://scenes/objects", "res://scenes/ui", "res://scenes/minigames"]:
+		for file_name in DirAccess.get_files_at(dir_path):
+			if file_name.ends_with(".tscn"):
+				var packed := load(dir_path + "/" + file_name) as PackedScene
+				var state := packed.get_state()
+				var count := state.get_node_count()
+				var root_type := String(state.get_node_type(0))
+				# "Kosong" = root Control/Node polos tanpa isi. Satu node visual (mis. Label) dianggap isi.
+				var is_bare := count < 2 and (root_type == "Control" or root_type == "Node")
+				_check(not is_bare, "%s: %d node (root %s)" % [file_name, count, root_type])
+
 	print("== 3. AudioManager")
-	_check(AudioManager != null and AudioManager.library != null, "AudioManager autoload + library")
+	_check(AudioManager != null, "AudioManager autoload")
 	for key in ["click", "zap", "error", "success", "spawn"]:
-		_check(AudioManager.library.sfx.has(key) and AudioManager.library.sfx[key] is AudioStream, "sfx '%s' ada" % key)
+		_check(AudioManager.has_sfx(key), "node sfx '%s' ada dan punya Stream" % key)
+	for key in ["Menu", "Game"]:
+		_check(AudioManager.get_node("Music").get_node_or_null(key) is AudioStreamPlayer, "slot musik '%s' (node) ada" % key)
 	for bus in ["Master", "Music", "SFX", "Voice"]:
 		_check(AudioServer.get_bus_index(bus) != -1, "bus '%s' ada" % bus)
 	AudioManager.set_volume("Music", 0.5)

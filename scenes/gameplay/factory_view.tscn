@@ -1,11 +1,28 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene format=3 uid="uid://cw7tj4vxl61t"]
 
-[ext_resource type="Script" path="res://scripts/gameplay/factory_view.gd" id="1_g8icb"]
-[ext_resource type="Script" path="res://scripts/objects/conveyor_belt.gd" id="2_xfoaj"]
-[ext_resource type="Texture2D" path="res://assets/sprites/factory/incubator.png" id="3_c71b0"]
-[ext_resource type="Texture2D" path="res://assets/sprites/factory/dispatch.png" id="4_vbb5f"]
+[ext_resource type="Script" uid="uid://dhogfqelf6hav" path="res://scripts/gameplay/factory_view.gd" id="1_g0cjx"]
+[ext_resource type="Script" uid="uid://d0aol1x1rt8vb" path="res://scripts/objects/conveyor_belt.gd" id="2_jr4nb"]
+[ext_resource type="Texture2D" uid="uid://cny68thc7vq3m" path="res://assets/sprites/factory/belt_tile.png" id="3_00w00"]
+[ext_resource type="Texture2D" uid="uid://c6g455s0rbv57" path="res://assets/sprites/factory/incubator.png" id="4_qx7fd"]
+[ext_resource type="Texture2D" uid="uid://dyhnp81jbriad" path="res://assets/sprites/factory/dispatch.png" id="5_gosen"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a7rce"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hjvn5"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(0.960784, 0.619608, 0.0431373, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.988235, 0.827451, 0.301961, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_10xjx"]
 content_margin_left = 8.0
 content_margin_top = 8.0
 content_margin_right = 8.0
@@ -21,7 +38,7 @@ corner_radius_top_right = 16
 corner_radius_bottom_right = 16
 corner_radius_bottom_left = 16
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6isx3"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_q6w1b"]
 content_margin_left = 0.0
 content_margin_top = 0.0
 content_margin_right = 0.0
@@ -33,7 +50,7 @@ corner_radius_top_right = 6
 corner_radius_bottom_right = 6
 corner_radius_bottom_left = 6
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7535t"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_unru6"]
 content_margin_left = 6.0
 content_margin_top = 6.0
 content_margin_right = 6.0
@@ -49,7 +66,7 @@ corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k7dc0"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_w47og"]
 content_margin_left = 8.0
 content_margin_top = 8.0
 content_margin_right = 8.0
@@ -65,51 +82,57 @@ corner_radius_top_right = 16
 corner_radius_bottom_right = 16
 corner_radius_bottom_left = 16
 
-[node name="FactoryView" type="Control"]
+[node name="FactoryView" type="Control" unique_id=1390831488]
 custom_minimum_size = Vector2(0, 340)
 layout_mode = 3
 anchors_preset = 0
-script = ExtResource("1_g8icb")
+script = ExtResource("1_g0cjx")
+idle_dot_color = Color(0.392157, 0.454902, 0.545098, 1)
+ready_dot_color = Color(0.984314, 0.74902, 0.141176, 1)
+idle_text_color = Color(0.203922, 0.827451, 0.6, 1)
+ready_text_color = Color(0.988235, 0.827451, 0.301961, 1)
+ready_button_style = SubResource("StyleBoxFlat_hjvn5")
+ready_button_font_color = Color(0.00784314, 0.0235294, 0.0901961, 1)
 
-[node name="Layout" type="VBoxContainer" parent="."]
+[node name="Layout" type="VBoxContainer" parent="." unique_id=1256192077]
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
 theme_override_constants/separation = 6
 
-[node name="ZoneLabels" type="HBoxContainer" parent="Layout"]
+[node name="ZoneLabels" type="HBoxContainer" parent="Layout" unique_id=528741028]
 layout_mode = 2
 
-[node name="ZoneINKU" type="Label" parent="Layout/ZoneLabels"]
+[node name="ZoneINKU" type="Label" parent="Layout/ZoneLabels" unique_id=20126134]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 14
 theme_override_colors/font_color = Color(0.752941, 0.517647, 0.988235, 1)
+theme_override_font_sizes/font_size = 14
 text = "INKUBATOR MUTAN"
 
-[node name="ZoneMESI" type="Label" parent="Layout/ZoneLabels"]
+[node name="ZoneMESI" type="Label" parent="Layout/ZoneLabels" unique_id=793278244]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 14
 theme_override_colors/font_color = Color(0.984314, 0.74902, 0.141176, 1)
+theme_override_font_sizes/font_size = 14
 text = "MESIN DE-MUTASI"
 horizontal_alignment = 1
 
-[node name="ZonePINT" type="Label" parent="Layout/ZoneLabels"]
+[node name="ZonePINT" type="Label" parent="Layout/ZoneLabels" unique_id=564332251]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 14
 theme_override_colors/font_color = Color(0.203922, 0.827451, 0.6, 1)
+theme_override_font_sizes/font_size = 14
 text = "PINTU KIRIM"
 horizontal_alignment = 2
 
-[node name="Stage" type="Panel" parent="Layout"]
-clip_contents = true
+[node name="Stage" type="Panel" parent="Layout" unique_id=873830309]
 custom_minimum_size = Vector2(0, 300)
+clip_contents = true
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Belt" type="Control" parent="Layout/Stage"]
+[node name="Belt" type="Control" parent="Layout/Stage" unique_id=917917229]
 unique_name_in_owner = true
 anchors_preset = 0
 anchor_top = 1.0
@@ -117,16 +140,13 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 offset_top = -42.0
 offset_bottom = -14.0
-script = ExtResource("2_xfoaj")
+script = ExtResource("2_jr4nb")
 color_a = Color(0.2, 0.254902, 0.333333, 1)
 color_b = Color(0.117647, 0.160784, 0.231373, 1)
 border_color = Color(0.278431, 0.333333, 0.411765, 1)
-tile_width = 20.0
-scroll_speed = 40.0
-tile_texture = null
-running = true
+tile_texture = ExtResource("3_00w00")
 
-[node name="Incubator" type="PanelContainer" parent="Layout/Stage"]
+[node name="Incubator" type="PanelContainer" parent="Layout/Stage" unique_id=986815204]
 layout_mode = 0
 anchor_top = 0.5
 anchor_bottom = 0.5
@@ -134,38 +154,38 @@ offset_left = 16.0
 offset_top = -105.0
 offset_right = 136.0
 offset_bottom = 95.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_a7rce")
+theme_override_styles/panel = SubResource("StyleBoxFlat_10xjx")
 
-[node name="Box" type="VBoxContainer" parent="Layout/Stage/Incubator"]
+[node name="Box" type="VBoxContainer" parent="Layout/Stage/Incubator" unique_id=775719405]
 layout_mode = 2
 theme_override_constants/separation = 6
 alignment = 1
 
-[node name="Icon" type="TextureRect" parent="Layout/Stage/Incubator/Box"]
+[node name="Icon" type="TextureRect" parent="Layout/Stage/Incubator/Box" unique_id=1724254615]
 custom_minimum_size = Vector2(64, 64)
 layout_mode = 2
 size_flags_horizontal = 4
 mouse_filter = 2
-texture = ExtResource("3_c71b0")
+texture = ExtResource("4_qx7fd")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Caption" type="Label" parent="Layout/Stage/Incubator/Box"]
+[node name="Caption" type="Label" parent="Layout/Stage/Incubator/Box" unique_id=2111347432]
 layout_mode = 2
-theme_override_font_sizes/font_size = 14
 theme_override_colors/font_color = Color(0.795294, 0.6, 0.981176, 1)
+theme_override_font_sizes/font_size = 14
 text = "INCUBATOR
 UNIT-01"
 horizontal_alignment = 1
 
-[node name="SpawnProgress" type="ProgressBar" parent="Layout/Stage/Incubator/Box"]
+[node name="SpawnProgress" type="ProgressBar" parent="Layout/Stage/Incubator/Box" unique_id=369498477]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 10)
 layout_mode = 2
-theme_override_styles/fill = SubResource("StyleBoxFlat_6isx3")
+theme_override_styles/fill = SubResource("StyleBoxFlat_q6w1b")
 show_percentage = false
 
-[node name="Machine" type="PanelContainer" parent="Layout/Stage"]
+[node name="Machine" type="PanelContainer" parent="Layout/Stage" unique_id=2084805375]
 unique_name_in_owner = true
 layout_mode = 0
 anchor_left = 0.5
@@ -177,43 +197,43 @@ offset_top = -120.0
 offset_right = 95.0
 offset_bottom = 100.0
 
-[node name="Box" type="VBoxContainer" parent="Layout/Stage/Machine"]
+[node name="Box" type="VBoxContainer" parent="Layout/Stage/Machine" unique_id=862649177]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="Top" type="HBoxContainer" parent="Layout/Stage/Machine/Box"]
+[node name="Top" type="HBoxContainer" parent="Layout/Stage/Machine/Box" unique_id=1999174918]
 layout_mode = 2
 
-[node name="ScannerLabel" type="Label" parent="Layout/Stage/Machine/Box/Top"]
+[node name="ScannerLabel" type="Label" parent="Layout/Stage/Machine/Box/Top" unique_id=557869638]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 12
 theme_override_colors/font_color = Color(0.580392, 0.639216, 0.721569, 1)
+theme_override_font_sizes/font_size = 12
 text = "SCANNER"
 
-[node name="StatusDot" type="ColorRect" parent="Layout/Stage/Machine/Box/Top"]
+[node name="StatusDot" type="ColorRect" parent="Layout/Stage/Machine/Box/Top" unique_id=1270786115]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(10, 10)
 layout_mode = 2
 size_flags_vertical = 4
 color = Color(0.392157, 0.454902, 0.545098, 1)
 
-[node name="Screen" type="PanelContainer" parent="Layout/Stage/Machine/Box"]
+[node name="Screen" type="PanelContainer" parent="Layout/Stage/Machine/Box" unique_id=315263091]
 custom_minimum_size = Vector2(0, 70)
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_7535t")
+theme_override_styles/panel = SubResource("StyleBoxFlat_unru6")
 
-[node name="MachineStatusLabel" type="Label" parent="Layout/Stage/Machine/Box/Screen"]
+[node name="MachineStatusLabel" type="Label" parent="Layout/Stage/Machine/Box/Screen" unique_id=979774381]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 13
 theme_override_colors/font_color = Color(0.203922, 0.827451, 0.6, 1)
+theme_override_font_sizes/font_size = 13
 text = "MENUNGGU SUBJEK"
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
 
-[node name="OpenMonitorButton" type="Button" parent="Layout/Stage/Machine/Box"]
+[node name="OpenMonitorButton" type="Button" parent="Layout/Stage/Machine/Box" unique_id=1193669052]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
@@ -222,7 +242,7 @@ theme_override_font_sizes/font_size = 14
 disabled = true
 text = "AKSES MONITOR"
 
-[node name="Dispatch" type="PanelContainer" parent="Layout/Stage"]
+[node name="Dispatch" type="PanelContainer" parent="Layout/Stage" unique_id=143075056]
 layout_mode = 0
 anchor_left = 1.0
 anchor_top = 0.5
@@ -232,38 +252,38 @@ offset_left = -136.0
 offset_top = -105.0
 offset_right = -16.0
 offset_bottom = 95.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_k7dc0")
+theme_override_styles/panel = SubResource("StyleBoxFlat_w47og")
 
-[node name="Box" type="VBoxContainer" parent="Layout/Stage/Dispatch"]
+[node name="Box" type="VBoxContainer" parent="Layout/Stage/Dispatch" unique_id=645201057]
 layout_mode = 2
 theme_override_constants/separation = 6
 alignment = 1
 
-[node name="Icon" type="TextureRect" parent="Layout/Stage/Dispatch/Box"]
+[node name="Icon" type="TextureRect" parent="Layout/Stage/Dispatch/Box" unique_id=1201188177]
 custom_minimum_size = Vector2(64, 64)
 layout_mode = 2
 size_flags_horizontal = 4
 mouse_filter = 2
-texture = ExtResource("4_vbb5f")
+texture = ExtResource("5_gosen")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Caption" type="Label" parent="Layout/Stage/Dispatch/Box"]
+[node name="Caption" type="Label" parent="Layout/Stage/Dispatch/Box" unique_id=1084014730]
 layout_mode = 2
-theme_override_font_sizes/font_size = 14
 theme_override_colors/font_color = Color(0.522353, 0.896471, 0.76, 1)
+theme_override_font_sizes/font_size = 14
 text = "DISPATCH
 GATE"
 horizontal_alignment = 1
 
-[node name="Hint" type="Label" parent="Layout/Stage/Dispatch/Box"]
+[node name="Hint" type="Label" parent="Layout/Stage/Dispatch/Box" unique_id=2088604510]
 layout_mode = 2
-theme_override_font_sizes/font_size = 11
 theme_override_colors/font_color = Color(0.203922, 0.827451, 0.6, 1)
+theme_override_font_sizes/font_size = 11
 text = "HANYA AYAM!"
 horizontal_alignment = 1
 
-[node name="EntitiesLayer" type="Control" parent="Layout/Stage"]
+[node name="EntitiesLayer" type="Control" parent="Layout/Stage" unique_id=1882212422]
 unique_name_in_owner = true
 anchors_preset = 0
 anchor_right = 1.0

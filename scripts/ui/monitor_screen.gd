@@ -8,6 +8,10 @@ signal finished(success: bool)
 ## Dikirim sebelum finished(false) bila penyebabnya waktu penjepit habis.
 signal timed_out
 
+## Warna tepi layar CRT saat pemain salah (berkedip). Tepi normal diambil dari node CrtPanel.
+@export var error_flash_color: Color = Color("#f43f5e")
+@export var flash_time: float = 0.3
+
 @onready var _clamp_bar: ProgressBar = %ClampBar
 @onready var _subject_label: Label = %SubjectLabel
 @onready var _title_label: Label = %TitleLabel
@@ -22,9 +26,12 @@ var _time_left: float = 0.0
 var _max_time: float = 1.0
 var _minigame: MinigameBase
 var _crt_style: StyleBoxFlat
+var _crt_normal_border: Color
 
 func _ready() -> void:
-	_crt_style = UiUtil.flat_box(Color("#022c22"), Color(0.06, 0.73, 0.5, 0.5), 2, 16, 16)
+	# Salin gaya panel CRT dari scene, supaya kedipan tidak mengubah file aslinya.
+	_crt_style = (_crt_panel.get_theme_stylebox("panel") as StyleBoxFlat).duplicate()
+	_crt_normal_border = _crt_style.border_color
 	_crt_panel.add_theme_stylebox_override("panel", _crt_style)
 	_close_button.pressed.connect(cancel)
 	hide()
@@ -63,9 +70,9 @@ func cancel() -> void:
 func apply_penalty(seconds: float) -> void:
 	_time_left -= seconds
 	_update_bar()
-	_crt_style.border_color = Color("#f43f5e")
+	_crt_style.border_color = error_flash_color
 	var tween := create_tween()
-	tween.tween_property(_crt_style, "border_color", Color(0.06, 0.73, 0.5, 0.5), 0.3)
+	tween.tween_property(_crt_style, "border_color", _crt_normal_border, flash_time)
 
 func _process(delta: float) -> void:
 	if not _active:

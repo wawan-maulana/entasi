@@ -23,110 +23,97 @@ mengubahnya jadi ayam murni. Ayam yang sampai Pintu Kirim (kanan) = +1 skor. Mut
 
 Semua tombol juga bisa diklik dengan mouse / disentuh.
 
-## 3. Struktur folder
+## 3. Prinsip: semuanya adalah NODE yang bisa diedit di editor
+Tidak ada scene yang hanya berisi script. Setiap tampilan, tombol, label, panel, ikon, dan suara adalah
+node sungguhan di scene. Buka scene, klik node, ubah di Inspector. Gaya (warna, bingkai, sudut) adalah
+`StyleBox` yang bisa diedit atau diganti dengan `StyleBoxTexture` (gambar sendiri). Script hanya mengambil
+node-node itu dan menjalankan logikanya.
+
+## 4. Struktur folder
 ```
-project.godot            Pengaturan project, Input Map, Autoload
+project.godot, default_bus_layout.tres   Pengaturan project, Input Map, bus audio (Master/Music/SFX/Voice)
 scenes/
-  main/    main_menu.tscn (scene awal), audio_manager.tscn (autoload)
-  gameplay/ game.tscn (scene utama permainan), factory_view.tscn (jalur pabrik)
-  objects/ mutant.tscn (satu hewan di ban)
-  ui/      hud, monitor, pause_menu, game_over, settings_panel
-  minigames/ minigame_dna / anatomy / rhythm / alchemy / terminal .tscn
-scripts/   (script GDScript, struktur folder mengikuti scenes/)
-  data/        mutant_type.gd, game_config.gd, audio_library.gd  (definisi Resource)
-  managers/    audio_manager.gd
-  gameplay/    game_controller.gd, factory_view.gd
-  objects/     mutant_entity.gd, conveyor_belt.gd
-  ui/          hud.gd, monitor_screen.gd, pause_menu.gd, ...
-  minigames/   minigame_base.gd + 5 minigame
-  utilities/   ui_util.gd, arrow_icon.gd
-assets/        sprites/ (mutants, factory, ui, chicken.png), backgrounds/, fonts/, icons/
-audio/         sfx/ (WAV), music/ (kosong), voice/ (kosong)
-data/resources/ game_config.tres, audio_library.tres, ui_theme.tres, mutants/*.tres
-tools/         build_project.gd (pembuat ulang scene, opsional)
-tests/         smoke_test.* dan screenshot.* (tes otomatis, opsional)
+  main/      main_menu.tscn (scene awal), audio_manager.tscn (autoload, berisi node suara)
+  gameplay/  game.tscn (scene permainan), factory_view.tscn (jalur pabrik)
+  objects/   mutant.tscn (satu hewan di ban)
+  ui/        hud, monitor, pause_menu, game_over, settings_panel, legend_item
+  minigames/ minigame_dna/anatomy/rhythm/alchemy/terminal.tscn
+             + komponen: dna_row, recipe_badge, terminal_slot
+scripts/     (mengikuti struktur scenes/)  data/ managers/ gameplay/ objects/ ui/ minigames/ utilities/
+assets/      sprites/ (mutants, factory, ui, chicken.png), backgrounds/, fonts/, icons/
+audio/       sfx/ (WAV placeholder), music/, voice/
+data/resources/  game_config.tres, ui_theme.tres, mutants/*.tres
+tests/       smoke_test.* dan screenshot.* (opsional)
 ```
 
-## 4. Fungsi scene penting
-- **main_menu.tscn** - menu utama: Mulai Shift, Pengaturan, Keluar.
-- **game.tscn** - scene permainan: gabungan HUD + FactoryView + Monitor + Pause + Game Over, dikendalikan `GameController`.
-- **factory_view.tscn** - tampilan Inkubator, Mesin (tombol AKSES MONITOR), Pintu Kirim, ban berjalan. Hanya tampilan.
-- **mutant.tscn** - satu hewan (sprite + label). Berubah jadi ayam lewat `become_chicken()`.
-- **monitor.tscn** - layar minigame + timer penjepit (12 dtk). Memuat scene minigame sesuai jenis mutan.
-- **hud.tscn** - skor, nyawa (ikon hati), tombol SFX & Pause, banner pesan.
-- **pause_menu / game_over / settings_panel** - menu overlay.
-
-## 5. Script penting
-| Script | Peran |
-|---|---|
-| `game_controller.gd` | Aturan game: spawn, gerak, skor, nyawa, buka/tutup monitor, pause |
-| `monitor_screen.gd` | Timer penjepit, memuat minigame, penalti waktu |
-| `minigame_base.gd` | Kelas induk minigame (`completed`, `penalty_requested`) |
-| `audio_manager.gd` | Autoload audio: `play_sfx`, `play_music`, `stop_music`, volume |
-| `game_config.gd` | Semua angka keseimbangan (Resource) |
-| `mutant_type.gd` | Data 1 jenis mutan (Resource) |
-
-## 6. Cara mengganti aset (gambar)
-Logika game tidak terikat nama file - semua gambar dipasang lewat Inspector.
-| Yang diganti | File placeholder | Cara |
+## 5. Cara mengganti VISUAL (semua lewat node / Inspector)
+| Yang diganti | Di mana | Cara |
 |---|---|---|
-| Sprite tiap mutan | `assets/sprites/mutants/mutant_*.png` (64x64) | Timpa file PNG (nama sama), **atau** buka `data/resources/mutants/mutant_xxx.tres` > properti `Sprite` |
-| Sprite ayam murni | `assets/sprites/chicken.png` | Buka `data/resources/game_config.tres` > `Chicken Sprite` |
-| Ikon Inkubator / Pintu Kirim | `assets/sprites/factory/*.png` | Buka `scenes/gameplay/factory_view.tscn` > pilih node `Icon` di Incubator / Dispatch > `Texture` |
-| Ikon nyawa | `assets/sprites/ui/heart_full.png`, `heart_empty.png` | Buka `scenes/ui/hud.tscn` > node root `Hud` > `Heart Full / Heart Empty` |
-| Logo | `assets/sprites/ui/logo.png` | Node `Logo` di `hud.tscn` dan `main_menu.tscn` |
-| Background | `assets/backgrounds/factory_bg.png` (1280x720) | Node `Background` di `game.tscn` dan `main_menu.tscn` |
-| Gambar ban berjalan | (digambar kode) | Node `Belt` di `factory_view.tscn` > `Tile Texture` |
-| Font | `assets/fonts/` (kosong) | Buka `data/resources/ui_theme.tres` > `Default Font`. Game asli memakai VT323 (Google Fonts, gratis) - unduh lalu pasang di sini |
-| Warna / gaya tombol & panel | - | Edit `data/resources/ui_theme.tres` di editor Theme |
+| Sprite tiap mutan | `data/resources/mutants/mutant_xxx.tres` | Properti `Sprite` (atau timpa PNG di `assets/sprites/mutants/`) |
+| Sprite ayam murni | `data/resources/game_config.tres` | `Chicken Sprite` |
+| Ikon Inkubator / Pintu Kirim | `scenes/gameplay/factory_view.tscn` | Node `Incubator/Box/Icon` dan `Dispatch/Box/Icon` > `Texture` |
+| Gambar ban berjalan | `factory_view.tscn` > node `Belt` | `Tile Texture` (lebar gambar = `Tile Width` x 2). Kosongkan untuk ban dua-warna |
+| Background | `game.tscn` & `main_menu.tscn` > node `Background` | `Texture` (1280x720) |
+| Logo | node `Logo` di `hud.tscn` & `main_menu.tscn` | `Texture` |
+| Ikon nyawa | `hud.tscn` | Root `Hud` > `Heart Full / Heart Empty`; node `LivesBox/Heart1..3` untuk tata letak |
+| Gaya label mutan / ayam | `mutant.tscn` root | `Mutant Tag Style`, `Chicken Tag Style`, warna teksnya |
+| Gaya banner pesan | `hud.tscn` root | `Toast Info/Success/Danger Style` + warna |
+| Teks & warna status mesin, tombol "siap" | `factory_view.tscn` root | grup `Teks Status Mesin`, `Warna Status Mesin`, `Tombol Akses Monitor` |
+| Tampilan monitor / layar CRT | `monitor.tscn` | Node `Frame`, `CrtPanel` (StyleBox), `ClampBar`; root: `Error Flash Color` |
+| Tampilan tiap minigame | `scenes/minigames/*.tscn` | Edit node langsung (lihat bagian 6) |
+| Menu, Pause, Game Over, Pengaturan | `scenes/main/`, `scenes/ui/` | Edit node / teks / warna langsung |
+| Semua tombol, panel, slider, font | `data/resources/ui_theme.tres` | Editor Theme. Font: `Default Font` (taruh .ttf di `assets/fonts/`) |
 
-Format: PNG dengan transparansi. Godot memakai filter *nearest* (pixel art tajam) - ubah di
-Project Settings > Rendering > Textures > Default Texture Filter bila memakai gambar halus.
 Catatan: game asli memakai emoji; di sini diganti sprite placeholder karena font bawaan Godot tidak memuat emoji.
 
-## 7. Cara mengganti audio
-Game asli membuat suara sintetis dengan Tone.js (tanpa file). Di sini nada yang sama dibuat
-menjadi WAV placeholder di `audio/sfx/`.
-1. Taruh file audio Anda (.wav / .ogg / .mp3) di `audio/sfx/`, `audio/music/` atau `audio/voice/`.
-2. Buka `data/resources/audio_library.tres` di Inspector.
-3. Pada `Sfx` / `Music` / `Voice` (Dictionary) ganti isi nilai kunci, atau tambah kunci baru.
-   - SFX yang dipakai game: `click`, `zap`, `error`, `success`, `spawn`
-   - Musik yang dipakai: `menu`, `game` (kosong = diam; **isi untuk menambahkan musik latar**, aktifkan *Loop* di tab Import untuk file musik)
-4. Dari kode: `AudioManager.play_sfx("nama")`, `AudioManager.play_music("nama")`, `AudioManager.stop_music()`.
-Kunci yang tidak ada aman (tidak error, tidak ada suara). Volume Master/Music/SFX diatur di menu
-Pengaturan dan tersimpan di `user://audio_settings.cfg`.
+## 6. Isi tiap minigame (semua node, bisa diubah / ditambah)
+- **DNA** (`minigame_dna.tscn`): node `Rows` berisi `DnaRow`. Duplikat `DnaRow` untuk menambah slider; ubah
+  properti `Title`, `Value Format`, `Target Min/Max`. Marker kuning, panel, dan label = node di `dna_row.tscn`.
+- **Anatomy** (`minigame_anatomy.tscn`): `MutantButtons` dan `ChickenButtons` berisi Button. Ganti teks, tambah, atau
+  hapus tombol sesuka Anda. Teks akhiran (`[CABUT]`, dst.) ada di properti root.
+- **Pulse Zap** (`minigame_rhythm.tscn`): node `Bar`, `Zone`, `Needle`, `FireButton`, `CounterLabel` (warna/ukuran bebas).
+  Posisi zona & kecepatan jarum dari `game_config.tres`.
+- **Serum Mix** (`minigame_alchemy.tscn`): `Chemicals` berisi `ChemicalButton` (properti `Chemical Id`, `Chemical Name`;
+  warna di Theme Overrides). Duplikat tombol untuk menambah cairan. Lencana resep memakai `recipe_badge.tscn`.
+- **DOS Terminal** (`minigame_terminal.tscn`): `Pad` berisi `ArrowButton` (properti `Action` = aksi Input Map; anak node `Icon`
+  mengatur arah panah). Kotak urutan memakai `terminal_slot.tscn` (3 gaya: menunggu / aktif / selesai).
+
+## 7. Cara mengganti AUDIO (semua lewat node)
+Buka `scenes/main/audio_manager.tscn`. Isinya node `AudioStreamPlayer`:
+```
+AudioManager
+  Music/  Menu, Game          <- slot musik (kosong). Seret file ke properti "Stream"
+  Sfx/    Click, Zap, Error, Success, Spawn   <- efek suara (WAV placeholder)
+  Voice/  Narrator            <- slot suara (kosong)
+```
+- **Ganti suara:** klik node-nya > seret file (.wav/.ogg/.mp3) ke `Stream`. Volume, pitch, dan bus bisa diatur di node yang sama.
+- **Tambah suara baru:** Duplicate node, beri nama baru, ganti `Stream`, lalu panggil `AudioManager.play_sfx("NamaBaru")`.
+- **Nama node = kunci** (tidak peka huruf besar/kecil). Kunci yang dipakai game: SFX `click, zap, error, success, spawn`;
+  musik `menu, game`. Node tanpa Stream = diam (aman).
+- Musik: aktifkan *Loop* di tab Import file musik.
+- Dari kode: `AudioManager.play_sfx("click")`, `play_music("game")`, `stop_music()`, `play_voice("narrator")`.
+- Volume Master/Music/SFX diatur lewat menu Pengaturan dan tersimpan di `user://audio_settings.cfg`.
 
 ## 8. Cara memodifikasi gameplay
-Buka **`data/resources/game_config.tres`** dan ubah lewat Inspector (tanpa menyentuh kode):
-- Nyawa awal, skor per ayam
-- Jeda spawn awal, interval spawn, percepatan spawn per skor
-- Kecepatan ban dan tambahan per skor; lokasi zona mesin & pintu kirim (persen lebar ban)
-- Lama penjepit mesin, penalti waktu tiap minigame
-- Toleransi DNA, jumlah tembakan Pulse Zap, kecepatan jarum, panjang resep serum, panjang urutan terminal
-- Daftar jenis mutan (`Mutant Types`)
+Buka **`data/resources/game_config.tres`** dan ubah lewat Inspector: nyawa, skor, jeda & percepatan spawn, kecepatan ban,
+posisi zona mesin / pintu, lama penjepit, penalti salah, toleransi DNA, jumlah tembakan, panjang resep / urutan, dan
+daftar jenis mutan (`Mutant Types`).
 
-Isi minigame tertentu (nama slider DNA, nama organ, daftar cairan) ada di bagian `@export`/`const`
-paling atas script `scripts/minigames/minigame_*.gd`.
-
-## 9. Menambah level, mutan, atau minigame
-Game asli tidak memiliki level terpisah; kesulitan naik otomatis lewat skor (diatur di `game_config.tres`).
-Untuk menambah variasi:
-- **Mutan baru dengan minigame yang sudah ada:** di `data/resources/mutants/` klik kanan > Duplicate salah satu `.tres`,
-  ubah nama/sprite, lalu tambahkan ke `Mutant Types` di `game_config.tres`.
-- **Minigame baru:**
-  1. Buat script `extends MinigameBase` (lihat `minigame_base.gd` untuk contoh singkat). Bangun UI di `_start()`.
-  2. Panggil `completed.emit()` saat menang, `penalty_requested.emit(detik)` saat salah.
-  3. Buat scene dengan root `Control` + script itu di `scenes/minigames/`.
-  4. Buat `MutantType` baru, isi `Minigame Scene`, tambahkan ke `game_config.tres`.
-- **Level / tingkat kesulitan:** buat salinan `game_config.tres` (mis. `config_hard.tres`) lalu tunjuk dari node root `Game` > `Config`.
-- **Kondisi menang:** game asli tidak punya (endless). Tambahkan cek skor di `_move_entities()` pada `game_controller.gd`.
+## 9. Menambah mutan, minigame, atau tingkat kesulitan
+Game asli tidak punya level terpisah (kesulitan naik lewat skor).
+- **Mutan baru (minigame yang ada):** Duplicate salah satu `data/resources/mutants/*.tres`, ubah nama/sprite, tambahkan ke
+  `Mutant Types` di `game_config.tres`.
+- **Minigame baru:** buat scene root `Control` dan susun tampilannya dari node; pasang script `extends MinigameBase`
+  (ambil node dengan `%NamaUnik`, isi `_start()`, panggil `completed.emit()` / `penalty_requested.emit(detik)`). Buat `MutantType`
+  yang menunjuk scene itu.
+- **Tingkat kesulitan:** Duplicate `game_config.tres` (mis. `config_hard.tres`) lalu tunjuk dari node root `Game` > `Config`.
 
 ## 10. Daftar file yang paling sering diubah
 1. `data/resources/game_config.tres` - keseimbangan game
 2. `data/resources/mutants/*.tres` - data & sprite mutan
-3. `data/resources/audio_library.tres` - semua audio
-4. `data/resources/ui_theme.tres` - tampilan UI
-5. `scripts/minigames/minigame_*.gd` - isi minigame
+3. `scenes/main/audio_manager.tscn` - semua audio (node)
+4. `data/resources/ui_theme.tres` - tampilan UI umum
+5. `scenes/minigames/*.tscn` - tampilan minigame
 6. `scripts/gameplay/game_controller.gd` - aturan inti
 7. Project Settings > Input Map - kontrol
 
@@ -141,7 +128,6 @@ Untuk menambah variasi:
 godot --headless --path . res://tests/smoke_test.tscn
 ```
 Memeriksa Input Map, pemuatan scene/resource, audio, alur menu, tiap minigame (jalur salah & benar),
-skor, nyawa, game over, timeout penjepit, pause, restart. Hasil saat dibuat: 94 pemeriksaan, 0 gagal (Godot 4.3, headless).
+skor, nyawa, game over, timeout penjepit, pause, restart. Hasil saat dibuat: 116 pemeriksaan, 0 gagal (termasuk audit bahwa tidak ada scene yang hanya berisi script) (Godot 4.3, headless).
 `tests/screenshot.tscn` mengambil screenshot tiap layar (butuh tampilan/xvfb). `minigame_*.gd` punya fungsi
 `debug_solve()` yang hanya dipakai tes.
-`tools/build_project.gd` membuat ulang semua scene/resource (lihat komentar di dalamnya) - tidak perlu untuk pemakaian normal.

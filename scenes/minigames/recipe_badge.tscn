@@ -1,0 +1,63 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/minigames/recipe_badge.gd" id="1_s857m"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7glcv"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.0588235, 0.0901961, 0.164706, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.0196078, 0.588235, 0.411765, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nv42f"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.0588235, 0.0901961, 0.164706, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.0196078, 0.588235, 0.411765, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_764kf"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.0627451, 0.72549, 0.505882, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.654902, 0.952941, 0.815686, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="RecipeBadge" type="Label"]
+theme_override_styles/normal = SubResource("StyleBoxFlat_7glcv")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.431373, 0.905882, 0.717647, 1)
+text = " 1. BIRU "
+script = ExtResource("1_s857m")
+text_format = " %d. %s "
+style_empty = SubResource("StyleBoxFlat_nv42f")
+style_filled = SubResource("StyleBoxFlat_764kf")
+color_empty = Color(0.431373, 0.905882, 0.717647, 1)
+color_filled = Color(0.00784314, 0.0235294, 0.0901961, 1)

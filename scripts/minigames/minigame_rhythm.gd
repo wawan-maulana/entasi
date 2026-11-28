@@ -1,57 +1,28 @@
 extends MinigameBase
 ## MODUL 3 - FREQUENCY ZAPPING: tekan TEMBAK (atau SPASI/ENTER) saat jarum berada di zona hijau.
+## Tampilan (Bar, Zone, Needle, tombol, teks) diedit langsung pada node-nya.
+## Posisi/ukuran zona dan jarum dihitung script dari GameConfig.
 
 const NEEDLE_WIDTH_PERCENT := 2.0
+
+@export var counter_format: String = "STABILISASI GELOMBANG: %d / %d"
+
+@onready var _bar: Control = %Bar
+@onready var _zone: ColorRect = %Zone
+@onready var _needle: ColorRect = %Needle
+@onready var _fire_button: Button = %FireButton
+@onready var _counter_label: Label = %CounterLabel
 
 var _hits: int = 0
 var _pos: float = 0.0
 var _dir: float = 1.0
-var _bar: Control
-var _zone: ColorRect
-var _needle: ColorRect
-var _counter_label: Label
 
 func _start() -> void:
-	var root := VBoxContainer.new()
-	root.set_anchors_preset(Control.PRESET_FULL_RECT)
-	root.alignment = BoxContainer.ALIGNMENT_CENTER
-	root.add_theme_constant_override("separation", 22)
-	add_child(root)
-
-	_counter_label = _make_label("", 26, Color("#fcd34d"))
-	_counter_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	root.add_child(_counter_label)
-
-	_bar = Control.new()
-	_bar.custom_minimum_size = Vector2(0, 48)
-	_bar.clip_contents = true
-	root.add_child(_bar)
-	var frame := Panel.new()
-	frame.set_anchors_preset(Control.PRESET_FULL_RECT)
-	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	frame.add_theme_stylebox_override("panel", UiUtil.flat_box(Color("#020617"), Color("#10b981"), 2, 10, 0))
-	_bar.add_child(frame)
-	_zone = ColorRect.new()
-	_zone.color = Color(0.06, 0.73, 0.5, 0.4)
-	_zone.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_bar.add_child(_zone)
-	_needle = ColorRect.new()
-	_needle.color = Color("#fbbf24")
-	_needle.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_bar.add_child(_needle)
-
-	var fire := _make_button("TEMBAK FREKUENSI RESET!  [SPASI]", 24)
-	fire.custom_minimum_size = Vector2(0, 56)
-	UiUtil.style_button(fire, Color("#f59e0b"), Color("#fde68a"))
-	fire.add_theme_color_override("font_color", Color("#020617"))
-	fire.add_theme_color_override("font_hover_color", Color("#020617"))
-	fire.add_theme_color_override("font_pressed_color", Color("#020617"))
-	fire.pressed.connect(_fire)
-	root.add_child(fire)
+	_fire_button.pressed.connect(_fire)
 	_update_counter()
 
 func _process(delta: float) -> void:
-	if _bar == null:
+	if config == null:
 		return
 	var speed := config.rhythm_needle_speed_base + _hits * config.rhythm_needle_speed_per_hit
 	_pos += _dir * speed * delta
@@ -87,7 +58,7 @@ func _fire() -> void:
 		penalty_requested.emit(config.penalty_rhythm_sec)
 
 func _update_counter() -> void:
-	_counter_label.text = "STABILISASI GELOMBANG: %d / %d" % [_hits, config.rhythm_required_hits]
+	_counter_label.text = counter_format % [_hits, config.rhythm_required_hits]
 
 func debug_solve() -> void:
 	for i in config.rhythm_required_hits:

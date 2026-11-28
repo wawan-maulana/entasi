@@ -7,6 +7,21 @@ signal open_monitor_requested
 
 enum MachineState { IDLE, READY, BUSY }
 
+@export_group("Teks Status Mesin")
+@export var text_idle: String = "MENUNGGU SUBJEK"
+@export var text_busy: String = "SEDANG DIPROSES..."
+@export var text_ready_format: String = "TERDETEKSI: %s"
+@export_group("Warna Status Mesin")
+@export var idle_dot_color: Color = Color("#64748b")
+@export var ready_dot_color: Color = Color("#fbbf24")
+@export var idle_text_color: Color = Color("#34d399")
+@export var ready_text_color: Color = Color("#fcd34d")
+## Warna kedip panel mesin saat siap.
+@export var pulse_color: Color = Color(1.6, 1.45, 0.8)
+@export_group("Tombol Akses Monitor (saat siap)")
+@export var ready_button_style: StyleBox
+@export var ready_button_font_color: Color = Color("#020617")
+
 @onready var _entities_layer: Control = %EntitiesLayer
 @onready var _belt: ConveyorBelt = %Belt
 @onready var _spawn_progress: ProgressBar = %SpawnProgress
@@ -53,32 +68,33 @@ func set_machine_state(new_state: int, text: String = "") -> void:
 	_stop_pulse()
 	match new_state:
 		MachineState.READY:
-			_status_dot.color = Color("#fbbf24")
-			_status_label.text = "TERDETEKSI: " + text
-			_status_label.add_theme_color_override("font_color", Color("#fcd34d"))
+			_status_dot.color = ready_dot_color
+			_status_label.text = text_ready_format % text
+			_status_label.add_theme_color_override("font_color", ready_text_color)
 			_open_button.disabled = false
-			UiUtil.style_button(_open_button, Color("#f59e0b"), Color("#fcd34d"))
-			_open_button.add_theme_color_override("font_color", Color("#020617"))
-			_open_button.add_theme_color_override("font_hover_color", Color("#020617"))
-			_open_button.add_theme_color_override("font_pressed_color", Color("#020617"))
+			for style_name in ["normal", "hover", "pressed"]:
+				_open_button.add_theme_stylebox_override(style_name, ready_button_style)
+			for color_name in ["font_color", "font_hover_color", "font_pressed_color"]:
+				_open_button.add_theme_color_override(color_name, ready_button_font_color)
 			_start_pulse()
 		MachineState.BUSY:
-			_set_idle_look("SEDANG DIPROSES...")
+			_set_idle_look(text_busy)
 		_:
-			_set_idle_look("MENUNGGU SUBJEK")
+			_set_idle_look(text_idle)
 
 func _set_idle_look(label_text: String) -> void:
-	_status_dot.color = Color("#64748b")
+	_status_dot.color = idle_dot_color
 	_status_label.text = label_text
-	_status_label.add_theme_color_override("font_color", Color("#34d399"))
+	_status_label.add_theme_color_override("font_color", idle_text_color)
 	_open_button.disabled = true
-	UiUtil.clear_button_style(_open_button)
+	for style_name in ["normal", "hover", "pressed"]:
+		_open_button.remove_theme_stylebox_override(style_name)
 	for color_name in ["font_color", "font_hover_color", "font_pressed_color"]:
 		_open_button.remove_theme_color_override(color_name)
 
 func _start_pulse() -> void:
 	_pulse_tween = create_tween().set_loops()
-	_pulse_tween.tween_property(_machine, "self_modulate", Color(1.6, 1.45, 0.8), 0.5)
+	_pulse_tween.tween_property(_machine, "self_modulate", pulse_color, 0.5)
 	_pulse_tween.tween_property(_machine, "self_modulate", Color.WHITE, 0.5)
 
 func _stop_pulse() -> void:

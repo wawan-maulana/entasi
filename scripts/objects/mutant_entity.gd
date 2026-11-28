@@ -3,12 +3,15 @@ extends Control
 ## Satu hewan di ban berjalan (mutan, lalu berubah jadi ayam murni setelah direstorasi).
 ## Tampilan = Sprite + label. Logika gerak ada di GameController.
 
-const TAG_MUTANT_BG := Color("#3b0764")
-const TAG_MUTANT_BORDER := Color("#a855f7")
-const TAG_MUTANT_TEXT := Color("#e9d5ff")
-const TAG_CHICKEN_BG := Color("#022c22")
-const TAG_CHICKEN_BORDER := Color("#10b981")
-const TAG_CHICKEN_TEXT := Color("#6ee7b7")
+@export_group("Gaya Label")
+## Gaya label saat masih mutan / sudah jadi ayam. Ganti lewat Inspector.
+@export var mutant_tag_style: StyleBox
+@export var mutant_tag_color: Color = Color("#e9d5ff")
+@export var chicken_tag_style: StyleBox
+@export var chicken_tag_color: Color = Color("#6ee7b7")
+@export_group("Animasi Ayam")
+@export var bounce_height: float = 6.0
+@export var bounce_time: float = 0.25
 
 var type: MutantType
 var is_chicken: bool = false
@@ -27,20 +30,20 @@ func setup(mutant_type: MutantType) -> void:
 	type = mutant_type
 	is_chicken = false
 	_sprite.texture = mutant_type.sprite
-	_apply_tag(mutant_type.id.to_upper(), TAG_MUTANT_BG, TAG_MUTANT_BORDER, TAG_MUTANT_TEXT)
+	_apply_tag(mutant_type.id.to_upper(), mutant_tag_style, mutant_tag_color)
 
 ## Dipanggil saat minigame berhasil.
 func become_chicken(chicken_texture: Texture2D, label_text: String) -> void:
 	is_chicken = true
 	_sprite.texture = chicken_texture
-	_apply_tag(label_text, TAG_CHICKEN_BG, TAG_CHICKEN_BORDER, TAG_CHICKEN_TEXT)
+	_apply_tag(label_text, chicken_tag_style, chicken_tag_color)
 	# Animasi memantul kecil
 	_sprite_base_y = _sprite.position.y
 	var tween := create_tween().set_loops()
-	tween.tween_property(_sprite, "position:y", _sprite_base_y - 6.0, 0.25)
-	tween.tween_property(_sprite, "position:y", _sprite_base_y, 0.25)
+	tween.tween_property(_sprite, "position:y", _sprite_base_y - bounce_height, bounce_time)
+	tween.tween_property(_sprite, "position:y", _sprite_base_y, bounce_time)
 
-func _apply_tag(text: String, bg: Color, border: Color, text_color: Color) -> void:
+func _apply_tag(text: String, style: StyleBox, text_color: Color) -> void:
 	_tag.text = text
-	_tag.add_theme_stylebox_override("normal", UiUtil.flat_box(bg, border, 1, 4, 2))
+	_tag.add_theme_stylebox_override("normal", style)
 	_tag.add_theme_color_override("font_color", text_color)

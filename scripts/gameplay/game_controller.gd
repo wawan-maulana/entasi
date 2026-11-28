@@ -7,6 +7,8 @@ extends Control
 @export var config: GameConfig
 ## Scene satu hewan di ban berjalan.
 @export var mutant_scene: PackedScene
+## Scene satu kotak legenda di bawah layar (legend_item.tscn).
+@export var legend_item_scene: PackedScene
 ## Scene tujuan saat kembali ke menu utama.
 @export_file("*.tscn") var main_menu_scene: String = "res://scenes/main/main_menu.tscn"
 
@@ -208,20 +210,6 @@ func _build_legend() -> void:
 	for child in _legend.get_children():
 		child.queue_free()
 	for type in config.mutant_types:
-		var panel := PanelContainer.new()
-		panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		var box := VBoxContainer.new()
-		panel.add_child(box)
-		var title := Label.new()
-		title.text = type.module_name
-		title.add_theme_font_size_override("font_size", 14)
-		title.add_theme_color_override("font_color", type.accent_color)
-		box.add_child(title)
-		var hint := Label.new()
-		hint.text = type.module_hint
-		hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		hint.custom_minimum_size = Vector2(150, 0)
-		hint.add_theme_font_size_override("font_size", 12)
-		hint.add_theme_color_override("font_color", Color("#94a3b8"))
-		box.add_child(hint)
-		_legend.add_child(panel)
+		var item := legend_item_scene.instantiate() as LegendItem
+		_legend.add_child(item)
+		item.setup(type)

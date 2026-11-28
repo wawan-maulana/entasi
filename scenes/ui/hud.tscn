@@ -1,15 +1,69 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=8 format=3]
 
-[ext_resource type="Script" path="res://scripts/ui/hud.gd" id="1_sp1qy"]
-[ext_resource type="Texture2D" path="res://assets/sprites/ui/heart_full.png" id="2_5ubx3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/ui/heart_empty.png" id="3_j3f2n"]
-[ext_resource type="Texture2D" path="res://assets/sprites/ui/logo.png" id="4_fs807"]
+[ext_resource type="Script" path="res://scripts/ui/hud.gd" id="1_32vax"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/heart_full.png" id="2_2cttv"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/heart_empty.png" id="3_4blvb"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/logo.png" id="4_dbhfm"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8fp7p"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.117647, 0.160784, 0.231373, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.2, 0.254902, 0.333333, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rmout"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.00784314, 0.172549, 0.133333, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.0627451, 0.72549, 0.505882, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_58qlq"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.298039, 0.0196078, 0.0980392, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.956863, 0.247059, 0.368627, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
 
 [node name="Hud" type="VBoxContainer"]
 theme_override_constants/separation = 8
-script = ExtResource("1_sp1qy")
-heart_full = ExtResource("2_5ubx3")
-heart_empty = ExtResource("3_j3f2n")
+script = ExtResource("1_32vax")
+heart_full = ExtResource("2_2cttv")
+heart_empty = ExtResource("3_4blvb")
+toast_info_style = SubResource("StyleBoxFlat_8fp7p")
+toast_info_color = Color(0.988235, 0.827451, 0.301961, 1)
+toast_success_style = SubResource("StyleBoxFlat_rmout")
+toast_success_color = Color(0.431373, 0.905882, 0.717647, 1)
+toast_danger_style = SubResource("StyleBoxFlat_58qlq")
+toast_danger_color = Color(0.992157, 0.643137, 0.686275, 1)
 
 [node name="HeaderPanel" type="PanelContainer" parent="."]
 layout_mode = 2
@@ -22,7 +76,7 @@ theme_override_constants/separation = 14
 custom_minimum_size = Vector2(46, 46)
 layout_mode = 2
 mouse_filter = 2
-texture = ExtResource("4_fs807")
+texture = ExtResource("4_dbhfm")
 expand_mode = 1
 stretch_mode = 5
 
@@ -80,6 +134,30 @@ layout_mode = 2
 theme_override_constants/separation = 4
 alignment = 1
 
+[node name="Heart1" type="TextureRect" parent="HeaderPanel/HeaderRow/LivesWrap/LivesBox"]
+custom_minimum_size = Vector2(27, 24)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("2_2cttv")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Heart2" type="TextureRect" parent="HeaderPanel/HeaderRow/LivesWrap/LivesBox"]
+custom_minimum_size = Vector2(27, 24)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("2_2cttv")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Heart3" type="TextureRect" parent="HeaderPanel/HeaderRow/LivesWrap/LivesBox"]
+custom_minimum_size = Vector2(27, 24)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("2_2cttv")
+expand_mode = 1
+stretch_mode = 5
+
 [node name="SfxButton" type="Button" parent="HeaderPanel/HeaderRow"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(100, 0)
@@ -99,6 +177,7 @@ text = "PAUSE [P]"
 [node name="ToastPanel" type="PanelContainer" parent="."]
 unique_name_in_owner = true
 layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_8fp7p")
 
 [node name="ToastLabel" type="Label" parent="ToastPanel"]
 unique_name_in_owner = true

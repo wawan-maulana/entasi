@@ -1,9 +1,9 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene format=3 uid="uid://d3oc8oskxj0gq"]
 
-[ext_resource type="Script" path="res://scripts/ui/monitor_screen.gd" id="1_ixccf"]
-[ext_resource type="Texture2D" path="res://assets/sprites/chicken.png" id="2_5gggv"]
+[ext_resource type="Script" uid="uid://bdbfxmm34q2d8" path="res://scripts/ui/monitor_screen.gd" id="1_8d6aq"]
+[ext_resource type="Texture2D" uid="uid://bkgerhsorvf7o" path="res://assets/sprites/chicken.png" id="2_u8lrp"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hwjjd"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vivb5"]
 content_margin_left = 16.0
 content_margin_top = 16.0
 content_margin_right = 16.0
@@ -19,7 +19,7 @@ corner_radius_top_right = 24
 corner_radius_bottom_right = 24
 corner_radius_bottom_left = 24
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_va0ke"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hjtof"]
 content_margin_left = 0.0
 content_margin_top = 0.0
 content_margin_right = 0.0
@@ -31,52 +31,68 @@ corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 
-[node name="Monitor" type="Control"]
-visible = false
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hgl8w"]
+content_margin_left = 16.0
+content_margin_top = 16.0
+content_margin_right = 16.0
+content_margin_bottom = 16.0
+bg_color = Color(0.00784314, 0.172549, 0.133333, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.06, 0.73, 0.5, 0.5)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[node name="Monitor" type="Control" unique_id=178799482]
 layout_mode = 3
-anchors_preset = 0
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-script = ExtResource("1_ixccf")
+script = ExtResource("1_8d6aq")
+error_flash_color = Color(0.956863, 0.247059, 0.368627, 1)
 
-[node name="Dim" type="ColorRect" parent="."]
+[node name="Dim" type="ColorRect" parent="." unique_id=1000172835]
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
 color = Color(0.008, 0.02, 0.09, 0.88)
 
-[node name="Center" type="CenterContainer" parent="."]
+[node name="Center" type="CenterContainer" parent="." unique_id=1355608118]
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
 
-[node name="Frame" type="PanelContainer" parent="Center"]
+[node name="Frame" type="PanelContainer" parent="Center" unique_id=1432852284]
 custom_minimum_size = Vector2(780, 0)
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_hwjjd")
+theme_override_styles/panel = SubResource("StyleBoxFlat_vivb5")
 
-[node name="Content" type="VBoxContainer" parent="Center/Frame"]
+[node name="Content" type="VBoxContainer" parent="Center/Frame" unique_id=253602381]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="Bezel" type="HBoxContainer" parent="Center/Frame/Content"]
+[node name="Bezel" type="HBoxContainer" parent="Center/Frame/Content" unique_id=985161427]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="RedDot" type="ColorRect" parent="Center/Frame/Content/Bezel"]
+[node name="RedDot" type="ColorRect" parent="Center/Frame/Content/Bezel" unique_id=1568058314]
 custom_minimum_size = Vector2(12, 12)
 layout_mode = 2
 size_flags_vertical = 4
 color = Color(0.937255, 0.266667, 0.266667, 1)
 
-[node name="BezelTitle" type="Label" parent="Center/Frame/Content/Bezel"]
+[node name="BezelTitle" type="Label" parent="Center/Frame/Content/Bezel" unique_id=1674357567]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 20
 theme_override_colors/font_color = Color(0.203922, 0.827451, 0.6, 1)
+theme_override_font_sizes/font_size = 20
 text = "BIO-RESTORE TERMINAL // CLAMP ACTIVE"
 
-[node name="CloseButton" type="Button" parent="Center/Frame/Content/Bezel"]
+[node name="CloseButton" type="Button" parent="Center/Frame/Content/Bezel" unique_id=468029785]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
@@ -84,74 +100,75 @@ focus_mode = 0
 theme_override_font_sizes/font_size = 14
 text = "KELUAR [ESC]"
 
-[node name="ClampBar" type="ProgressBar" parent="Center/Frame/Content"]
+[node name="ClampBar" type="ProgressBar" parent="Center/Frame/Content" unique_id=24636180]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 14)
 layout_mode = 2
-theme_override_styles/fill = SubResource("StyleBoxFlat_va0ke")
+theme_override_styles/fill = SubResource("StyleBoxFlat_hjtof")
 value = 100.0
 show_percentage = false
 
-[node name="InfoRow" type="HBoxContainer" parent="Center/Frame/Content"]
+[node name="InfoRow" type="HBoxContainer" parent="Center/Frame/Content" unique_id=720936096]
 layout_mode = 2
 
-[node name="InfoLabel" type="Label" parent="Center/Frame/Content/InfoRow"]
+[node name="InfoLabel" type="Label" parent="Center/Frame/Content/InfoRow" unique_id=363563587]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 12
 theme_override_colors/font_color = Color(0.580392, 0.639216, 0.721569, 1)
+theme_override_font_sizes/font_size = 12
 text = "DAYA PENJEPIT MESIN (OTOMATIS LEPAS JIKA HABIS)"
 
-[node name="SubjectLabel" type="Label" parent="Center/Frame/Content/InfoRow"]
+[node name="SubjectLabel" type="Label" parent="Center/Frame/Content/InfoRow" unique_id=209785074]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 12
 theme_override_colors/font_color = Color(0.988235, 0.827451, 0.301961, 1)
+theme_override_font_sizes/font_size = 12
 text = "SUBJEK: ???"
 
-[node name="CrtPanel" type="PanelContainer" parent="Center/Frame/Content"]
+[node name="CrtPanel" type="PanelContainer" parent="Center/Frame/Content" unique_id=37216278]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 360)
 layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hgl8w")
 
-[node name="CrtBox" type="VBoxContainer" parent="Center/Frame/Content/CrtPanel"]
+[node name="CrtBox" type="VBoxContainer" parent="Center/Frame/Content/CrtPanel" unique_id=1390903434]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="CrtHeader" type="HBoxContainer" parent="Center/Frame/Content/CrtPanel/CrtBox"]
+[node name="CrtHeader" type="HBoxContainer" parent="Center/Frame/Content/CrtPanel/CrtBox" unique_id=244995310]
 layout_mode = 2
 
-[node name="TitleBox" type="VBoxContainer" parent="Center/Frame/Content/CrtPanel/CrtBox/CrtHeader"]
+[node name="TitleBox" type="VBoxContainer" parent="Center/Frame/Content/CrtPanel/CrtBox/CrtHeader" unique_id=1830799934]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="TitleLabel" type="Label" parent="Center/Frame/Content/CrtPanel/CrtBox/CrtHeader/TitleBox"]
+[node name="TitleLabel" type="Label" parent="Center/Frame/Content/CrtPanel/CrtBox/CrtHeader/TitleBox" unique_id=312939607]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 22
 theme_override_colors/font_color = Color(0.431373, 0.905882, 0.717647, 1)
+theme_override_font_sizes/font_size = 22
 text = "MODUL"
 
-[node name="DescLabel" type="Label" parent="Center/Frame/Content/CrtPanel/CrtBox/CrtHeader/TitleBox"]
+[node name="DescLabel" type="Label" parent="Center/Frame/Content/CrtPanel/CrtBox/CrtHeader/TitleBox" unique_id=1191439669]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 13
 theme_override_colors/font_color = Color(0.203922, 0.827451, 0.6, 1)
+theme_override_font_sizes/font_size = 13
 text = "Deskripsi"
 
-[node name="MutantIcon" type="TextureRect" parent="Center/Frame/Content/CrtPanel/CrtBox/CrtHeader"]
+[node name="MutantIcon" type="TextureRect" parent="Center/Frame/Content/CrtPanel/CrtBox/CrtHeader" unique_id=1435432563]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(48, 48)
 layout_mode = 2
 mouse_filter = 2
-texture = ExtResource("2_5gggv")
+texture = ExtResource("2_u8lrp")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Separator" type="HSeparator" parent="Center/Frame/Content/CrtPanel/CrtBox"]
+[node name="Separator" type="HSeparator" parent="Center/Frame/Content/CrtPanel/CrtBox" unique_id=1326735227]
 layout_mode = 2
 
-[node name="MinigameHolder" type="Control" parent="Center/Frame/Content/CrtPanel/CrtBox"]
+[node name="MinigameHolder" type="Control" parent="Center/Frame/Content/CrtPanel/CrtBox" unique_id=708693624]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 320)
 layout_mode = 2

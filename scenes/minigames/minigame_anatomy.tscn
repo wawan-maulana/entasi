@@ -1,12 +1,149 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=4 format=3]
 
-[ext_resource type="Script" path="res://scripts/minigames/minigame_anatomy.gd" id="1_at17n"]
+[ext_resource type="Script" path="res://scripts/minigames/minigame_anatomy.gd" id="1_pp3im"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yrdnf"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(0.3, 0.02, 0.1, 0.4)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.956863, 0.247059, 0.368627, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ab0sb"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(0.02, 0.18, 0.13, 0.4)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.0627451, 0.72549, 0.505882, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
 
 [node name="MinigameAnatomy" type="Control"]
 layout_mode = 3
 anchors_preset = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
-script = ExtResource("1_at17n")
-mutant_parts = PackedStringArray("Tentakel Ungu", "Tanduk Iblis", "Ekor Kalajengking")
-chicken_parts = PackedStringArray("Jengger Merah", "Sayap Ayam", "Ceker Murni")
+script = ExtResource("1_pp3im")
+suffix_remove = "[CABUT]"
+suffix_removed = "[TERBUANG]"
+suffix_locked = "[TERKUNCI]"
+suffix_install = "[PASANG]"
+suffix_installed = "[TERPASANG]"
+text_need_removal = "Bersihkan semua organ mutasi terlebih dahulu!"
+text_ready_install = "Organ mutasi bersih! Sekarang pasang organ ayam!"
+
+[node name="Layout" type="VBoxContainer" parent="."]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/separation = 10
+
+[node name="Columns" type="HBoxContainer" parent="Layout"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 14
+
+[node name="MutantPanel" type="PanelContainer" parent="Layout/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_yrdnf")
+
+[node name="Box" type="VBoxContainer" parent="Layout/Columns/MutantPanel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="MutantTitle" type="Label" parent="Layout/Columns/MutantPanel/Box"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.992157, 0.643137, 0.686275, 1)
+text = "1. KLIK UNTUK CABUT MUTASI:"
+
+[node name="MutantButtons" type="VBoxContainer" parent="Layout/Columns/MutantPanel/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Part1" type="Button" parent="Layout/Columns/MutantPanel/Box/MutantButtons"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 15
+text = "Tentakel Ungu"
+
+[node name="Part2" type="Button" parent="Layout/Columns/MutantPanel/Box/MutantButtons"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 15
+text = "Tanduk Iblis"
+
+[node name="Part3" type="Button" parent="Layout/Columns/MutantPanel/Box/MutantButtons"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 15
+text = "Ekor Kalajengking"
+
+[node name="ChickenPanel" type="PanelContainer" parent="Layout/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_ab0sb")
+
+[node name="Box" type="VBoxContainer" parent="Layout/Columns/ChickenPanel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ChickenTitle" type="Label" parent="Layout/Columns/ChickenPanel/Box"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.431373, 0.905882, 0.717647, 1)
+text = "2. KLIK UNTUK PASANG PART AYAM:"
+
+[node name="ChickenButtons" type="VBoxContainer" parent="Layout/Columns/ChickenPanel/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Part1" type="Button" parent="Layout/Columns/ChickenPanel/Box/ChickenButtons"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 15
+text = "Jengger Merah"
+
+[node name="Part2" type="Button" parent="Layout/Columns/ChickenPanel/Box/ChickenButtons"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 15
+text = "Sayap Ayam"
+
+[node name="Part3" type="Button" parent="Layout/Columns/ChickenPanel/Box/ChickenButtons"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 15
+text = "Ceker Murni"
+
+[node name="StatusLabel" type="Label" parent="Layout"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.988235, 0.827451, 0.301961, 1)
+horizontal_alignment = 1

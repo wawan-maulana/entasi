@@ -1,16 +1,16 @@
 [gd_scene load_steps=5 format=3]
 
-[ext_resource type="Script" path="res://scripts/ui/main_menu.gd" id="1_nfq2m"]
-[ext_resource type="Texture2D" path="res://assets/backgrounds/factory_bg.png" id="2_04igj"]
-[ext_resource type="Texture2D" path="res://assets/sprites/ui/logo.png" id="3_kidpn"]
-[ext_resource type="PackedScene" path="res://scenes/ui/settings_panel.tscn" id="4_gx42h"]
+[ext_resource type="Script" path="res://scripts/ui/main_menu.gd" id="1_xx17b"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/factory_bg.png" id="2_yp8qh"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/logo.png" id="3_o7rue"]
+[ext_resource type="PackedScene" path="res://scenes/ui/settings_panel.tscn" id="4_fnbkm"]
 
 [node name="MainMenu" type="Control"]
 layout_mode = 3
 anchors_preset = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
-script = ExtResource("1_nfq2m")
+script = ExtResource("1_xx17b")
 game_scene = "res://scenes/gameplay/game.tscn"
 
 [node name="Background" type="TextureRect" parent="."]
@@ -18,7 +18,7 @@ layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
-texture = ExtResource("2_04igj")
+texture = ExtResource("2_yp8qh")
 expand_mode = 1
 stretch_mode = 6
 
@@ -37,7 +37,7 @@ custom_minimum_size = Vector2(128, 128)
 layout_mode = 2
 size_flags_horizontal = 4
 mouse_filter = 2
-texture = ExtResource("3_kidpn")
+texture = ExtResource("3_o7rue")
 expand_mode = 1
 stretch_mode = 5
 
@@ -94,7 +94,7 @@ SPASI / ENTER: buka monitor   |   ESC: tutup monitor / pause   |   Panah atau WA
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="Settings" parent="." instance=ExtResource("4_gx42h")]
+[node name="Settings" parent="." instance=ExtResource("4_fnbkm")]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15

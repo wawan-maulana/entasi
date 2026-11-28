@@ -1,8 +1,54 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/managers/audio_manager.gd" id="1_script"]
-[ext_resource type="Resource" path="res://data/resources/audio_library.tres" id="2_library"]
+[ext_resource type="AudioStream" path="res://audio/sfx/click.wav" id="2_dksb5"]
+[ext_resource type="AudioStream" path="res://audio/sfx/zap.wav" id="3_1pkvv"]
+[ext_resource type="AudioStream" path="res://audio/sfx/error.wav" id="4_idlwl"]
+[ext_resource type="AudioStream" path="res://audio/sfx/success.wav" id="5_hyip0"]
+[ext_resource type="AudioStream" path="res://audio/sfx/spawn.wav" id="6_gk6oh"]
 
 [node name="AudioManager" type="Node"]
 script = ExtResource("1_script")
-library = ExtResource("2_library")
+
+[node name="Music" type="Node" parent="."]
+
+[node name="Menu" type="AudioStreamPlayer" parent="Music"]
+max_polyphony = 4
+bus = &"Music"
+
+[node name="Game" type="AudioStreamPlayer" parent="Music"]
+max_polyphony = 4
+bus = &"Music"
+
+[node name="Sfx" type="Node" parent="."]
+
+[node name="Click" type="AudioStreamPlayer" parent="Sfx"]
+stream = ExtResource("2_dksb5")
+max_polyphony = 4
+bus = &"SFX"
+
+[node name="Zap" type="AudioStreamPlayer" parent="Sfx"]
+stream = ExtResource("3_1pkvv")
+max_polyphony = 4
+bus = &"SFX"
+
+[node name="Error" type="AudioStreamPlayer" parent="Sfx"]
+stream = ExtResource("4_idlwl")
+max_polyphony = 4
+bus = &"SFX"
+
+[node name="Success" type="AudioStreamPlayer" parent="Sfx"]
+stream = ExtResource("5_hyip0")
+max_polyphony = 4
+bus = &"SFX"
+
+[node name="Spawn" type="AudioStreamPlayer" parent="Sfx"]
+stream = ExtResource("6_gk6oh")
+max_polyphony = 4
+bus = &"SFX"
+
+[node name="Voice" type="Node" parent="."]
+
+[node name="Narrator" type="AudioStreamPlayer" parent="Voice"]
+max_polyphony = 4
+bus = &"Voice"
