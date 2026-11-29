@@ -5,31 +5,31 @@
 [ext_resource type="Texture2D" uid="uid://djmbli6527lp2" path="res://assets/sprites/ui/logo.png" id="3_o7rue"]
 [ext_resource type="Texture2D" uid="uid://c02ypnqud3cy6" path="res://assets/particles/soft_dot.png" id="3_qb1i1"]
 [ext_resource type="PackedScene" path="res://scenes/ui/settings_panel.tscn" id="4_fnbkm"]
-[ext_resource type="Texture2D" uid="uid://cvi6ku2lqgfp8" path="res://assets/Button/Main Menu Button Asset.png" id="5_swlpu"]
+[ext_resource type="Texture2D" uid="uid://e66lr5uv3jg0" path="res://assets/Button/Main button.png" id="5_swlpu"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_hiibk"]
 atlas = ExtResource("5_swlpu")
-region = Rect2(19, 8, 62, 23)
+region = Rect2(379, 160, 1242, 442)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_swlpu"]
 atlas = ExtResource("5_swlpu")
-region = Rect2(19, 47, 62, 23)
+region = Rect2(379, 958, 1242, 442)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_gwcng"]
 atlas = ExtResource("5_swlpu")
-region = Rect2(19, 87, 62, 23)
+region = Rect2(379, 1756, 1242, 442)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_e1n45"]
 atlas = ExtResource("5_swlpu")
-region = Rect2(19, 128, 62, 22)
+region = Rect2(379, 2559, 1242, 442)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_gusgu"]
 atlas = ExtResource("5_swlpu")
-region = Rect2(114, 8, 62, 23)
+region = Rect2(2279, 160, 1242, 442)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_um87g"]
 atlas = ExtResource("5_swlpu")
-region = Rect2(114, 47, 62, 23)
+region = Rect2(2279, 958, 1242, 442)
 
 [node name="MainMenu" type="Control" unique_id=337856730]
 layout_mode = 3
