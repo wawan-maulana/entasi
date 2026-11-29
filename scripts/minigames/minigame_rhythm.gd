@@ -8,8 +8,8 @@ const NEEDLE_WIDTH_PERCENT := 2.0
 @export var counter_format: String = "STABILISASI GELOMBANG: %d / %d"
 
 @onready var _bar: Control = %Bar
-@onready var _zone: ColorRect = %Zone
-@onready var _needle: ColorRect = %Needle
+@onready var _zone: Control = %Zone
+@onready var _needle: Control = %Needle
 @onready var _fire_button: Button = %FireButton
 @onready var _counter_label: Label = %CounterLabel
 
@@ -51,10 +51,14 @@ func _fire() -> void:
 		_hits += 1
 		_sfx("zap")
 		_update_counter()
+		Juice.pop(_counter_label, 1.3, 0.35)
+		Juice.flash(_zone, Color(2.5, 2.5, 2.5), 0.3)
 		if _hits >= config.rhythm_required_hits:
 			completed.emit()
 	else:
 		_sfx("error")
+		Juice.wobble(_bar, 1.5, 0.3)
+		Juice.flash(_needle, Color(3.0, 0.4, 0.4), 0.3)
 		penalty_requested.emit(config.penalty_rhythm_sec)
 
 func _update_counter() -> void:

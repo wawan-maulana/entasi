@@ -23,6 +23,8 @@ config/icon="res://assets/sprites/ui/logo.png"
 [autoload]
 
 AudioManager="*res://scenes/main/audio_manager.tscn"
+SceneTransition="*res://scenes/main/scene_transition.tscn"
+UiJuice="*res://scripts/managers/ui_juice.gd"
 
 [display]
 

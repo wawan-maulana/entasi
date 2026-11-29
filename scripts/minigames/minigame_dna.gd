@@ -23,6 +23,8 @@ func _on_submit() -> void:
 		completed.emit()
 	else:
 		_sfx("error")
+		for row in _rows:
+			row.shake()
 		penalty_requested.emit(config.penalty_dna_sec)
 
 func debug_solve() -> void:

@@ -23,6 +23,7 @@ func _ready() -> void:
 
 func open() -> void:
 	show()
+	Juice.pop_in(%Panel, 0.3)
 	_resume_button.grab_focus()
 
 func close() -> void:

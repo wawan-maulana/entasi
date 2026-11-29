@@ -48,7 +48,7 @@ func _run() -> void:
 		"res://scenes/gameplay/factory_view.tscn", "res://scenes/objects/mutant.tscn", "res://scenes/ui/hud.tscn",
 		"res://scenes/ui/monitor.tscn", "res://scenes/ui/pause_menu.tscn", "res://scenes/ui/game_over.tscn",
 		"res://scenes/ui/settings_panel.tscn", "res://data/resources/game_config.tres",
-		"res://data/resources/ui_theme.tres", "res://scenes/ui/legend_item.tscn", "res://scenes/minigames/dna_row.tscn",
+		"res://data/resources/ui_theme.tres", "res://scenes/ui/legend_item.tscn", "res://scenes/minigames/dna_row.tscn", "res://scenes/ui/floating_text.tscn", "res://scenes/main/scene_transition.tscn", "res://scenes/effects/fx_success.tscn", "res://scenes/effects/fx_spawn.tscn", "res://scenes/effects/fx_dispatch.tscn", "res://scenes/effects/fx_hit.tscn",
 		"res://scenes/minigames/minigame_dna.tscn", "res://scenes/minigames/minigame_anatomy.tscn",
 		"res://scenes/minigames/minigame_rhythm.tscn", "res://scenes/minigames/minigame_alchemy.tscn",
 		"res://scenes/minigames/minigame_terminal.tscn",
@@ -57,7 +57,7 @@ func _run() -> void:
 		_check(ResourceLoader.exists(p) and load(p) != null, "load " + p)
 
 	print("== 2b. Audit: tidak ada scene yang hanya berisi script")
-	for dir_path in ["res://scenes/main", "res://scenes/gameplay", "res://scenes/objects", "res://scenes/ui", "res://scenes/minigames"]:
+	for dir_path in ["res://scenes/main", "res://scenes/gameplay", "res://scenes/objects", "res://scenes/ui", "res://scenes/minigames", "res://scenes/effects"]:
 		for file_name in DirAccess.get_files_at(dir_path):
 			if file_name.ends_with(".tscn"):
 				var packed := load(dir_path + "/" + file_name) as PackedScene
@@ -68,10 +68,33 @@ func _run() -> void:
 				var is_bare := count < 2 and (root_type == "Control" or root_type == "Node")
 				_check(not is_bare, "%s: %d node (root %s)" % [file_name, count, root_type])
 
+	print("== 2c. Autoload & slot gambar")
+	_check(get_tree().root.has_node("SceneTransition") and get_tree().root.has_node("UiJuice"), "autoload SceneTransition & UiJuice aktif")
+	var checks := {
+		"res://scenes/minigames/minigame_rhythm.tscn": ["Zone", "Needle"],
+		"res://scenes/minigames/dna_row.tscn": ["Marker"],
+		"res://scenes/ui/monitor.tscn": ["RedDot", "Dim"],
+		"res://scenes/gameplay/factory_view.tscn": ["StatusDot"],
+	}
+	for scene_path in checks:
+		var inst := (load(scene_path) as PackedScene).instantiate()
+		for n in checks[scene_path]:
+			var node := inst.find_child(n, true, false)
+			_check(node is TextureRect and (node as TextureRect).texture != null, "%s/%s = TextureRect ber-texture" % [scene_path.get_file(), n])
+		inst.free()
+	var term := (load("res://scenes/minigames/terminal_slot.tscn") as PackedScene).instantiate()
+	_check((term.get_node("Icon") as ArrowIcon).texture != null, "ArrowIcon punya texture")
+	term.free()
+
 	print("== 3. AudioManager")
 	_check(AudioManager != null, "AudioManager autoload")
 	for key in ["click", "zap", "error", "success", "spawn"]:
 		_check(AudioManager.has_sfx(key), "node sfx '%s' ada dan punya Stream" % key)
+	for key in ["ui_hover", "ui_click", "whoosh", "tick", "game_over", "start", "coin"]:
+		_check(AudioManager.has_sfx(key), "node sfx baru '%s' punya Stream" % key)
+	for key in ["Menu", "Game"]:
+		var mp := AudioManager.get_node("Music").get_node(key) as AudioStreamPlayer
+		_check(mp.stream != null, "musik '%s' punya Stream" % key)
 	for key in ["Menu", "Game"]:
 		_check(AudioManager.get_node("Music").get_node_or_null(key) is AudioStreamPlayer, "slot musik '%s' (node) ada" % key)
 	for bus in ["Master", "Music", "SFX", "Voice"]:
@@ -102,6 +125,7 @@ func _run() -> void:
 	var game := (load("res://scenes/gameplay/game.tscn") as PackedScene).instantiate() as GameController
 	get_tree().root.add_child(game)
 	await _frames(3)
+	game.hit_stop_time = 0.0 # hit stop memperlambat waktu; dimatikan agar tes deterministik
 	var config := game.config
 	_check(game._running and game._lives == config.starting_lives, "shift mulai, nyawa = %d" % config.starting_lives)
 	_check(config.mutant_types.size() == 5, "5 jenis mutan terdaftar")
@@ -203,8 +227,15 @@ func _run() -> void:
 		await _frames(2)
 	_check(not game._running, "nyawa habis: game berhenti")
 	_check(game._game_over.visible, "layar Game Over tampil")
-	_check((game._game_over.get_node("%FinalScoreLabel") as Label).text == "1", "skor akhir tampil di Game Over")
+	await get_tree().create_timer(0.5).timeout # tunggu animasi hitung naik
+	_check((game._game_over.get_node("%FinalScoreLabel") as Label).text == "1", "skor akhir (hitung naik) tampil di Game Over")
 
+	_check(SaveData.get_best() >= 1, "rekor skor tersimpan (>= 1)")
+	# Teks melayang & FX
+	game._factory.show_popup("+9", 50.0, Color.WHITE)
+	game._factory.play_fx(game.success_fx_scene, 50.0)
+	await _frames(2)
+	_check(game._factory.get_node("%FxLayer").get_child_count() >= 2, "popup + partikel dimunculkan di FxLayer")
 	# Restart
 	game.start_shift()
 	await _frames(2)

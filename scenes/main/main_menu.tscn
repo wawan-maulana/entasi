@@ -1,17 +1,22 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/main_menu.gd" id="1_xx17b"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/factory_bg.png" id="2_yp8qh"]
 [ext_resource type="Texture2D" path="res://assets/sprites/ui/logo.png" id="3_o7rue"]
+[ext_resource type="Texture2D" path="res://assets/particles/soft_dot.png" id="3_qb1i1"]
 [ext_resource type="PackedScene" path="res://scenes/ui/settings_panel.tscn" id="4_fnbkm"]
 
 [node name="MainMenu" type="Control"]
 layout_mode = 3
-anchors_preset = 0
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 script = ExtResource("1_xx17b")
 game_scene = "res://scenes/gameplay/game.tscn"
+best_format = "REKOR: %d"
+stagger = 0.1
+logo_bob_angle = 4.0
+logo_bob_time = 1.2
 
 [node name="Background" type="TextureRect" parent="."]
 layout_mode = 0
@@ -21,6 +26,23 @@ mouse_filter = 2
 texture = ExtResource("2_yp8qh")
 expand_mode = 1
 stretch_mode = 6
+
+[node name="AmbientDust" type="CPUParticles2D" parent="."]
+position = Vector2(640, 360)
+amount = 36
+lifetime = 9.0
+preprocess = 9.0
+texture = ExtResource("3_qb1i1")
+emission_shape = 3
+emission_rect_extents = Vector2(640, 360)
+direction = Vector2(0, -1)
+spread = 25.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 6.0
+initial_velocity_max = 18.0
+scale_amount_min = 0.3
+scale_amount_max = 0.9
+color = Color(0.6, 0.95, 0.8, 0.28)
 
 [node name="Center" type="CenterContainer" parent="."]
 layout_mode = 0
@@ -33,6 +55,7 @@ theme_override_constants/separation = 12
 alignment = 1
 
 [node name="Logo" type="TextureRect" parent="Center/Box"]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(128, 128)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -42,6 +65,7 @@ expand_mode = 1
 stretch_mode = 5
 
 [node name="TitleLabel" type="Label" parent="Center/Box"]
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 56
 theme_override_colors/font_color = Color(0.203922, 0.827451, 0.6, 1)
@@ -49,10 +73,19 @@ text = "BACK TO BASIC"
 horizontal_alignment = 1
 
 [node name="SubtitleLabel" type="Label" parent="Center/Box"]
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 18
 theme_override_colors/font_color = Color(0.580392, 0.639216, 0.721569, 1)
 text = "Protokol Restorasi Ayam Murni v1.0"
+horizontal_alignment = 1
+
+[node name="BestLabel" type="Label" parent="Center/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.988235, 0.827451, 0.301961, 1)
+text = "REKOR: 0"
 horizontal_alignment = 1
 
 [node name="Gap" type="Control" parent="Center/Box"]
@@ -97,4 +130,5 @@ autowrap_mode = 3
 [node name="Settings" parent="." instance=ExtResource("4_fnbkm")]
 unique_name_in_owner = true
 layout_mode = 1
-anchors_preset = 15
+grow_horizontal = 2
+grow_vertical = 2

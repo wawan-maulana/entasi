@@ -42,12 +42,16 @@ func _on_chemical(id: String) -> void:
 		_mix.append(id)
 		_sfx("click")
 		_refresh()
+		Juice.pop(_badges[_mix.size() - 1], 1.4, 0.35)
+		Juice.pop(_tube_label, 1.12, 0.3)
 		if _mix.size() == _recipe.size():
 			completed.emit()
 	else:
 		_sfx("error")
 		_mix.clear()
 		_refresh()
+		Juice.wobble(_tube_label, 4.0, 0.35)
+		Juice.shake(_badge_box, 6.0, 0.3)
 		penalty_requested.emit(config.penalty_alchemy_sec)
 
 func debug_solve() -> void:

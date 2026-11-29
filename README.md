@@ -66,6 +66,36 @@ tests/       smoke_test.* dan screenshot.* (opsional)
 
 Catatan: game asli memakai emoji; di sini diganti sprite placeholder karena font bawaan Godot tidak memuat emoji.
 
+
+### Elemen yang sebelumnya blok warna / kode - kini punya slot gambar
+| Elemen | Node | Cara ganti |
+|---|---|---|
+| Marker target DNA | `dna_row.tscn` > `Marker` | `TextureRect`: ganti `Texture`; warna = `Self Modulate` |
+| Zona hijau & jarum Pulse Zap | `minigame_rhythm.tscn` > `Zone`, `Needle` | sama (ukuran/posisi diatur script) |
+| Panah terminal | node `Icon` (ArrowIcon) di `terminal_slot.tscn` & tombol panah | properti `Texture` (gambar MENGHADAP ATAS; diputar otomatis) |
+| Titik status mesin, titik merah monitor | `StatusDot`, `RedDot` | `Texture` + `Self Modulate` |
+| Latar gelap overlay (monitor, pause, game over, pengaturan) | node `Dim` | `Texture` + `Self Modulate` |
+| Layar fade antar scene | `scene_transition.tscn` > `Fade` | `Texture` + `Self Modulate` |
+| Vignette & kilatan merah saat kena | `game.tscn` > `Vignette`, `DamageFlash` | `Texture` (assets/ui/vignette.png) |
+| Garis scanline layar CRT | `monitor.tscn` > `CrtPanel/Scanlines` | `Texture` (kosongkan = tanpa scanline) |
+| Bayangan hewan | `mutant.tscn` > `Shadow` | `Texture` |
+| Debu melayang | node `AmbientDust` (game & menu) | CPUParticles2D: `Texture`, jumlah, warna |
+
+### Tekstur UI (nine-patch) - ganti file = ganti tampilan seluruh UI
+Folder `assets/ui/`: `button_normal/hover/pressed/disabled/focus.png`, `panel_container.png`, `panel_dark.png`,
+`progress_bg/fill.png`, `slider_track/fill/grabber.png`. Semuanya dipakai oleh `data/resources/ui_theme.tres`
+sebagai `StyleBoxTexture` (margin potong diatur di editor Theme). Timpa PNG-nya dengan gambar Anda (ukuran bebas,
+sesuaikan *Texture Margin*).
+
+### Efek partikel (scene BurstFx, semua node CPUParticles2D)
+`scenes/effects/fx_success.tscn` (mutan berhasil), `fx_spawn.tscn` (mutan muncul), `fx_dispatch.tscn` (ayam terkirim),
+`fx_hit.tscn` (mutan lolos). Ubah `Texture` (assets/particles/), warna (`Color Ramp`), jumlah, kecepatan, gravitasi
+di Inspector. Teks melayang ("+1", "-1 NYAWA"): `scenes/ui/floating_text.tscn` (font, ukuran, outline).
+
+### Teks yang tampil saat bermain
+Semua pesan banner & teks melayang kini properti export di node root `Game` (`game.tscn`): grup `Pesan Banner` dan
+`Teks Melayang`. Format SUBJEK monitor: `monitor.tscn` > root > `Subject Format`.
+
 ## 6. Isi tiap minigame (semua node, bisa diubah / ditambah)
 - **DNA** (`minigame_dna.tscn`): node `Rows` berisi `DnaRow`. Duplikat `DnaRow` untuk menambah slider; ubah
   properti `Title`, `Value Format`, `Target Min/Max`. Marker kuning, panel, dan label = node di `dna_row.tscn`.
@@ -82,15 +112,18 @@ Catatan: game asli memakai emoji; di sini diganti sprite placeholder karena font
 Buka `scenes/main/audio_manager.tscn`. Isinya node `AudioStreamPlayer`:
 ```
 AudioManager
-  Music/  Menu, Game          <- slot musik (kosong). Seret file ke properti "Stream"
-  Sfx/    Click, Zap, Error, Success, Spawn   <- efek suara (WAV placeholder)
+  Music/  Menu, Game          <- musik latar (loop otomatis), placeholder chiptune
+  Sfx/    Click, Zap, Error, Success, Spawn,
+          UiHover, UiClick, Whoosh, Tick, GameOver, Start, Coin   <- efek suara (WAV placeholder)
   Voice/  Narrator            <- slot suara (kosong)
 ```
 - **Ganti suara:** klik node-nya > seret file (.wav/.ogg/.mp3) ke `Stream`. Volume, pitch, dan bus bisa diatur di node yang sama.
 - **Tambah suara baru:** Duplicate node, beri nama baru, ganti `Stream`, lalu panggil `AudioManager.play_sfx("NamaBaru")`.
 - **Nama node = kunci** (tidak peka huruf besar/kecil). Kunci yang dipakai game: SFX `click, zap, error, success, spawn`;
-  musik `menu, game`. Node tanpa Stream = diam (aman).
-- Musik: aktifkan *Loop* di tab Import file musik.
+  `uihover, uiclick` (otomatis di semua tombol), `whoosh` (monitor buka/tutup), `tick` (waktu hampir habis),
+  `coin` (+skor), `game_over`, `start`; musik `menu, game`. Garis bawah diabaikan ("game_over" = "GameOver").
+  Node tanpa Stream = diam (aman).
+- Musik diulang otomatis oleh script (tidak perlu mengatur Loop di Import).
 - Dari kode: `AudioManager.play_sfx("click")`, `play_music("game")`, `stop_music()`, `play_voice("narrator")`.
 - Volume Master/Music/SFX diatur lewat menu Pengaturan dan tersimpan di `user://audio_settings.cfg`.
 
@@ -117,9 +150,26 @@ Game asli tidak punya level terpisah (kesulitan naik lewat skor).
 6. `scripts/gameplay/game_controller.gd` - aturan inti
 7. Project Settings > Input Map - kontrol
 
+
+## 13. Juice (rasa "polish") - dan cara menyetelnya
+| Efek | Di mana diatur |
+|---|---|
+| Hewan: pop saat muncul, goyang/squash saat berjalan, bayangan, kilat + lompat saat jadi ayam, mengecil saat terkirim | `mutant.tscn` root (grup `Animasi Jalan`, `Animasi Lain`) |
+| Getar layar, hit stop, kilatan merah, partikel, teks melayang saat sukses / kehilangan nyawa | `game.tscn` root > `Kekuatan Juice`, `Efek Partikel` |
+| Skor membesar saat naik, hati pecah + goyang saat nyawa hilang, banner pop | `hud.tscn` (kode: `scripts/ui/hud.gd`) |
+| Monitor: buka/tutup dengan zoom + fade + "whoosh", bar waktu berkedip merah + "tick" saat hampir habis, goyang saat salah | `monitor.tscn` root (`Animasi`, `Peringatan Waktu`) |
+| Mesin berguncang saat memproses, berdenyut saat siap; Inkubator & Pintu Kirim memantul | `factory_view.tscn` root |
+| Tombol: membesar saat disorot, menciut saat ditekan, suara hover/klik | autoload `UiJuice` (konstanta di atas `scripts/managers/ui_juice.gd`) |
+| Transisi fade antar scene | autoload `SceneTransition` (`fade_time`) |
+| Menu: animasi masuk berurutan, logo bergoyang, rekor skor | `main_menu.tscn` root (`Animasi`) |
+| Game Over: panel pop, skor hitung naik, "REKOR BARU!" | `game_over.tscn` |
+| Minigame: pop saat benar, goyang saat salah | masing-masing script `minigame_*.gd` |
+Semua efek memakai fungsi di `scripts/utilities/juice.gd` (`Juice.pop`, `wobble`, `flash`, `shake`, `pop_in`, `count_up`).
+Rekor skor disimpan di `user://save.cfg`.
+
 ## 11. Perbedaan dengan game HTML original
 - Emoji diganti sprite placeholder; font VT323 tidak disertakan (lihat bagian 6).
-- Ditambahkan: Main Menu, Pause Menu, Pengaturan volume, tombol WASD & Spasi di minigame, ikon hati bergambar.
+- Ditambahkan: Main Menu, Pause Menu, Pengaturan volume, rekor skor, tombol WASD & Spasi, ikon hati bergambar, serta seluruh lapisan juice (bagian 13), SFX UI, dan musik latar placeholder.
 - Perilaku inti (alur, skor, nyawa, 5 minigame, penalti, percepatan) mengikuti original. Zona hijau Pulse Zap & kecepatan jarum diturunkan dari angka original (per-frame 60 FPS -> per-detik).
 - Tidak ada layar Victory karena game asli tidak punya kondisi menang.
 
@@ -128,6 +178,6 @@ Game asli tidak punya level terpisah (kesulitan naik lewat skor).
 godot --headless --path . res://tests/smoke_test.tscn
 ```
 Memeriksa Input Map, pemuatan scene/resource, audio, alur menu, tiap minigame (jalur salah & benar),
-skor, nyawa, game over, timeout penjepit, pause, restart. Hasil saat dibuat: 116 pemeriksaan, 0 gagal (termasuk audit bahwa tidak ada scene yang hanya berisi script) (Godot 4.3, headless).
+skor, nyawa, game over, timeout penjepit, pause, restart. Hasil saat dibuat: 147 pemeriksaan, 0 gagal (termasuk audit scene kosong, slot gambar, autoload, FX, dan musik) (Godot 4.3, headless).
 `tests/screenshot.tscn` mengambil screenshot tiap layar (butuh tampilan/xvfb). `minigame_*.gd` punya fungsi
 `debug_solve()` yang hanya dipakai tes.

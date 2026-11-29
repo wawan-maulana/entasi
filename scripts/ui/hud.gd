@@ -30,8 +30,14 @@ func _ready() -> void:
 	AudioManager.sfx_enabled_changed.connect(_on_sfx_enabled_changed)
 	_on_sfx_enabled_changed(AudioManager.sfx_enabled)
 
+var _last_score: int = 0
+var _last_lives: int = -1
+
 func set_score(value: int) -> void:
 	_score_label.text = str(value)
+	if value > _last_score:
+		Juice.pop(_score_label, 1.5, 0.4)
+	_last_score = value
 
 ## Ikon nyawa = node TextureRect di dalam "LivesBox" (Heart1, Heart2, ...).
 ## Jika nyawa maksimum lebih banyak dari ikon, ikon terakhir diduplikat otomatis.
@@ -42,6 +48,11 @@ func set_lives(current: int, maximum: int) -> void:
 		var icon := _lives_box.get_child(i) as TextureRect
 		icon.visible = i < maximum
 		icon.texture = heart_full if i < current else heart_empty
+	if _last_lives != -1 and current < _last_lives and current >= 0 and current < _lives_box.get_child_count():
+		var lost := _lives_box.get_child(current)
+		Juice.pop(lost, 1.8, 0.45)
+		Juice.wobble(lost, 25.0, 0.45)
+	_last_lives = current
 
 func show_toast(text: String, kind: int = ToastKind.INFO) -> void:
 	var style := toast_info_style
@@ -55,6 +66,9 @@ func show_toast(text: String, kind: int = ToastKind.INFO) -> void:
 	_toast_panel.add_theme_stylebox_override("panel", style)
 	_toast_label.add_theme_color_override("font_color", color)
 	_toast_label.text = text
+	Juice.pop(_toast_panel, 1.05, 0.3)
+	if kind == ToastKind.DANGER:
+		Juice.wobble(_toast_panel, 1.0, 0.3)
 
 func _on_sfx_enabled_changed(enabled: bool) -> void:
 	_sfx_button.text = "SFX: ON" if enabled else "SFX: OFF"

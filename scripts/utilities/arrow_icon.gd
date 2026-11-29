@@ -1,6 +1,7 @@
 class_name ArrowIcon
 extends Control
-## Ikon panah yang digambar lewat kode (tidak bergantung pada font/emoji).
+## Ikon panah. Isi `texture` dengan gambar panah MENGHADAP ATAS - script memutarnya sesuai `direction`.
+## Jika texture kosong, panah digambar otomatis dari segitiga.
 
 @export var direction: Vector2 = Vector2.UP:
 	set(value):
@@ -10,6 +11,10 @@ extends Control
 	set(value):
 		color = value
 		queue_redraw()
+@export var texture: Texture2D:
+	set(value):
+		texture = value
+		queue_redraw()
 
 func _init() -> void:
 	custom_minimum_size = Vector2(28, 28)
@@ -17,8 +22,13 @@ func _init() -> void:
 
 func _draw() -> void:
 	var center := size * 0.5
-	var radius := minf(size.x, size.y) * 0.4
 	var dir := direction.normalized()
+	if texture != null:
+		var s := minf(size.x, size.y) * 0.85
+		draw_set_transform(center, dir.angle() + PI * 0.5, Vector2.ONE)
+		draw_texture_rect(texture, Rect2(-s * 0.5, -s * 0.5, s, s), false, color)
+		return
+	var radius := minf(size.x, size.y) * 0.4
 	var perp := Vector2(-dir.y, dir.x)
 	var tip := center + dir * radius
 	var base_left := center - dir * radius * 0.8 + perp * radius * 0.9

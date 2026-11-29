@@ -1,6 +1,7 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=4 format=3]
 
 [ext_resource type="Script" path="res://scripts/minigames/dna_row.gd" id="1_srmjc"]
+[ext_resource type="Texture2D" path="res://assets/ui/white_square.png" id="2_pk0vo"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tw345"]
 content_margin_left = 8.0
@@ -60,10 +61,12 @@ anchor_bottom = 1.0
 focus_mode = 0
 value = 50.0
 
-[node name="Marker" type="ColorRect" parent="Box/SliderHolder"]
+[node name="Marker" type="TextureRect" parent="Box/SliderHolder"]
 unique_name_in_owner = true
+self_modulate = Color(0.98, 0.75, 0.14, 0.45)
 layout_mode = 0
 offset_right = 28.0
 offset_bottom = 18.0
 mouse_filter = 2
-color = Color(0.98, 0.75, 0.14, 0.45)
+texture = ExtResource("2_pk0vo")
+expand_mode = 1

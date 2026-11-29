@@ -16,7 +16,7 @@ extends PanelContainer
 @onready var _value_label: Label = %ValueLabel
 @onready var _holder: Control = %SliderHolder
 @onready var _slider: HSlider = %Slider
-@onready var _marker: ColorRect = %Marker
+@onready var _marker: Control = %Marker
 
 var target: int = 50
 
@@ -32,6 +32,10 @@ func randomize_target() -> void:
 	_slider.value = target - 35 if target > 50 else target + 35
 	_refresh_value()
 	_update_marker()
+
+## Goyang baris ini (dipakai saat pemain salah).
+func shake() -> void:
+	Juice.wobble(self, 1.5, 0.3)
 
 func is_within(tolerance: int) -> bool:
 	return absi(int(_slider.value) - target) <= tolerance

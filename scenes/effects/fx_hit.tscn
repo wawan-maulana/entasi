@@ -1,0 +1,25 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/particles/star.png" id="1_s8dbm"]
+[ext_resource type="Script" path="res://scripts/objects/burst_fx.gd" id="2_oqfuq"]
+
+[sub_resource type="Gradient" id="Gradient_nek0i"]
+colors = PackedColorArray(0.984314, 0.443137, 0.521569, 1, 0.984314, 0.443137, 0.521569, 0)
+
+[node name="FxHit" type="CPUParticles2D"]
+amount = 26
+lifetime = 0.8
+one_shot = true
+explosiveness = 1.0
+texture = ExtResource("1_s8dbm")
+direction = Vector2(0, -1)
+spread = 180.0
+gravity = Vector2(0, 420)
+initial_velocity_min = 150.0
+initial_velocity_max = 330.0
+angular_velocity_min = -180.0
+angular_velocity_max = 180.0
+scale_amount_min = 0.8
+scale_amount_max = 1.7
+color_ramp = SubResource("Gradient_nek0i")
+script = ExtResource("2_oqfuq")

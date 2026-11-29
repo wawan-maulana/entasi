@@ -1,7 +1,8 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://scripts/objects/mutant_entity.gd" id="1_01fey"]
 [ext_resource type="Texture2D" path="res://assets/sprites/chicken.png" id="2_jvq5e"]
+[ext_resource type="Texture2D" path="res://assets/ui/circle.png" id="2_qghut"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3t4tn"]
 content_margin_left = 2.0
@@ -47,8 +48,24 @@ mutant_tag_style = SubResource("StyleBoxFlat_3t4tn")
 mutant_tag_color = Color(0.913725, 0.835294, 1, 1)
 chicken_tag_style = SubResource("StyleBoxFlat_1bc1d")
 chicken_tag_color = Color(0.431373, 0.905882, 0.717647, 1)
+waddle_speed = 12.0
+waddle_angle = 0.08
+squash_amount = 0.06
+spawn_pop_time = 0.4
+transform_flash_color = Color(3, 3, 3, 1)
 bounce_height = 6.0
 bounce_time = 0.25
+
+[node name="Shadow" type="TextureRect" parent="."]
+self_modulate = Color(0, 0, 0, 0.35)
+layout_mode = 0
+offset_left = 20.0
+offset_top = 80.0
+offset_right = 76.0
+offset_bottom = 92.0
+mouse_filter = 2
+texture = ExtResource("2_qghut")
+expand_mode = 1
 
 [node name="TagLabel" type="Label" parent="."]
 unique_name_in_owner = true

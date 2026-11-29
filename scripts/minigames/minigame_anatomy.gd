@@ -64,6 +64,8 @@ func _on_remove(i: int) -> void:
 	_removed[i] = true
 	_sfx("click")
 	_refresh()
+	Juice.pop(_remove_buttons[i], 1.15, 0.3)
+	Juice.pop(_status_label, 1.1, 0.3)
 	_check_done()
 
 func _on_install(i: int) -> void:
@@ -72,6 +74,7 @@ func _on_install(i: int) -> void:
 	_installed[i] = true
 	_sfx("zap")
 	_refresh()
+	Juice.pop(_install_buttons[i], 1.15, 0.3)
 	_check_done()
 
 func _check_done() -> void:

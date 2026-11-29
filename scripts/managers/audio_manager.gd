@@ -26,11 +26,16 @@ const SETTINGS_PATH := "user://audio_settings.cfg"
 @onready var _voice_root: Node = $Voice
 
 var sfx_enabled: bool = true
+var _current_music: String = ""
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS # tetap bunyi saat game di-pause
 	_ensure_buses()
 	_load_settings()
+	# Musik diulang otomatis (format apa pun) selama masih menjadi musik aktif.
+	for child in _music_root.get_children():
+		if child is AudioStreamPlayer:
+			child.finished.connect(_on_music_finished.bind(child))
 
 # --------------------------------------------------------------- Pemutaran
 func play_sfx(sfx_name: String, pitch: float = 1.0) -> void:
@@ -44,13 +49,19 @@ func play_sfx(sfx_name: String, pitch: float = 1.0) -> void:
 
 func play_music(music_name: String) -> void:
 	var target := _find(_music_root, music_name)
+	_current_music = music_name.to_lower()
 	for child in _music_root.get_children():
 		if child is AudioStreamPlayer and child != target:
 			child.stop()
 	if target != null and target.stream != null and not target.playing:
 		target.play()
 
+func _on_music_finished(player: AudioStreamPlayer) -> void:
+	if String(player.name).to_lower() == _current_music:
+		player.play()
+
 func stop_music() -> void:
+	_current_music = ""
 	for child in _music_root.get_children():
 		if child is AudioStreamPlayer:
 			child.stop()
@@ -94,9 +105,13 @@ func _find(root: Node, key: String) -> AudioStreamPlayer:
 	if root == null:
 		return null
 	for child in root.get_children():
-		if child is AudioStreamPlayer and String(child.name).to_lower() == key.to_lower():
+		if child is AudioStreamPlayer and _norm(String(child.name)) == _norm(key):
 			return child
 	return null
+
+## Nama dicocokkan tanpa peduli huruf besar/kecil dan garis bawah ("game_over" = "GameOver").
+func _norm(text: String) -> String:
+	return text.to_lower().replace("_", "")
 
 func _ensure_buses() -> void:
 	# Cadangan jika default_bus_layout.tres hilang.

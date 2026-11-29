@@ -1,6 +1,7 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/game_over_screen.gd" id="1_y410h"]
+[ext_resource type="Texture2D" path="res://assets/ui/white_square.png" id="2_w578l"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4fk76"]
 content_margin_left = 24.0
@@ -37,16 +38,20 @@ corner_radius_bottom_left = 16
 [node name="GameOver" type="Control"]
 visible = false
 layout_mode = 3
-anchors_preset = 0
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 script = ExtResource("1_y410h")
+best_format = "REKOR: %d"
 
-[node name="Dim" type="ColorRect" parent="."]
+[node name="Dim" type="TextureRect" parent="."]
+self_modulate = Color(0.008, 0.02, 0.09, 0.88)
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
-color = Color(0.008, 0.02, 0.09, 0.88)
+mouse_filter = 0
+texture = ExtResource("2_w578l")
+expand_mode = 1
 
 [node name="Center" type="CenterContainer" parent="."]
 layout_mode = 0
@@ -54,6 +59,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 
 [node name="Panel" type="PanelContainer" parent="Center"]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(480, 0)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_4fk76")
@@ -98,6 +104,23 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 56
 theme_override_colors/font_color = Color(0.203922, 0.827451, 0.6, 1)
 text = "0"
+horizontal_alignment = 1
+
+[node name="BestLabel" type="Label" parent="Center/Panel/Box/ScorePanel/ScoreBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.988235, 0.827451, 0.301961, 1)
+text = "REKOR: 0"
+horizontal_alignment = 1
+
+[node name="NewBestLabel" type="Label" parent="Center/Panel/Box/ScorePanel/ScoreBox"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.984314, 0.74902, 0.141176, 1)
+text = "REKOR BARU!"
 horizontal_alignment = 1
 
 [node name="RestartButton" type="Button" parent="Center/Panel/Box"]

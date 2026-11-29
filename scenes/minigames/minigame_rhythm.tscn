@@ -1,6 +1,7 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/minigames/minigame_rhythm.gd" id="1_h66j0"]
+[ext_resource type="Texture2D" path="res://assets/ui/white_square.png" id="2_s0iey"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_s018n"]
 content_margin_left = 0.0
@@ -68,7 +69,7 @@ corner_radius_bottom_left = 10
 
 [node name="MinigameRhythm" type="Control"]
 layout_mode = 3
-anchors_preset = 0
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 script = ExtResource("1_h66j0")
@@ -102,21 +103,25 @@ anchor_bottom = 1.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_s018n")
 
-[node name="Zone" type="ColorRect" parent="Layout/Bar"]
+[node name="Zone" type="TextureRect" parent="Layout/Bar"]
 unique_name_in_owner = true
+self_modulate = Color(0.06, 0.73, 0.5, 0.4)
 layout_mode = 0
 offset_right = 170.0
 offset_bottom = 48.0
 mouse_filter = 2
-color = Color(0.06, 0.73, 0.5, 0.4)
+texture = ExtResource("2_s0iey")
+expand_mode = 1
 
-[node name="Needle" type="ColorRect" parent="Layout/Bar"]
+[node name="Needle" type="TextureRect" parent="Layout/Bar"]
 unique_name_in_owner = true
+self_modulate = Color(0.984314, 0.74902, 0.141176, 1)
 layout_mode = 0
 offset_right = 14.0
 offset_bottom = 48.0
 mouse_filter = 2
-color = Color(0.984314, 0.74902, 0.141176, 1)
+texture = ExtResource("2_s0iey")
+expand_mode = 1
 
 [node name="FireButton" type="Button" parent="Layout"]
 unique_name_in_owner = true

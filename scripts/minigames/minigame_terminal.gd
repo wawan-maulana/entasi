@@ -39,12 +39,14 @@ func _handle_direction(action: String) -> void:
 		_step += 1
 		_sfx("click")
 		_refresh()
+		Juice.pop(_slots[_step - 1], 1.3, 0.3)
 		if _step >= _sequence.size():
 			completed.emit()
 	else:
 		_sfx("error")
 		_step = 0
 		_refresh()
+		Juice.wobble(_sequence_box.get_parent(), 2.5, 0.35)
 		penalty_requested.emit(config.penalty_terminal_sec)
 
 func _refresh() -> void:
