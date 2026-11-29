@@ -10,9 +10,9 @@ extends Control
 @export var logo_bob_angle: float = 4.0
 @export var logo_bob_time: float = 1.2
 
-@onready var _start_button: Button = %StartButton
-@onready var _settings_button: Button = %SettingsButton
-@onready var _quit_button: Button = %QuitButton
+@onready var _start_button: TextureButton = %StartButton
+@onready var _settings_button: TextureButton = %SettingsButton
+@onready var _quit_button: TextureButton = %ExitButton
 @onready var _settings: SettingsPanel = %Settings
 @onready var _logo: Control = %Logo
 @onready var _title: Control = %TitleLabel

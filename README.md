@@ -38,7 +38,7 @@ scenes/
   objects/   mutant.tscn (satu hewan di ban)
   ui/        hud, monitor, pause_menu, game_over, settings_panel, legend_item
   minigames/ minigame_dna/anatomy/rhythm/alchemy/terminal.tscn
-             + komponen: dna_row, recipe_badge, terminal_slot
+			 + komponen: dna_row, recipe_badge, terminal_slot
 scripts/     (mengikuti struktur scenes/)  data/ managers/ gameplay/ objects/ ui/ minigames/ utilities/
 assets/      sprites/ (mutants, factory, ui, chicken.png), backgrounds/, fonts/, icons/
 audio/       sfx/ (WAV placeholder), music/, voice/
@@ -114,7 +114,7 @@ Buka `scenes/main/audio_manager.tscn`. Isinya node `AudioStreamPlayer`:
 AudioManager
   Music/  Menu, Game          <- musik latar (loop otomatis), placeholder chiptune
   Sfx/    Click, Zap, Error, Success, Spawn,
-          UiHover, UiClick, Whoosh, Tick, GameOver, Start, Coin   <- efek suara (WAV placeholder)
+		  UiHover, UiClick, Whoosh, Tick, GameOver, Start, Coin   <- efek suara (WAV placeholder)
   Voice/  Narrator            <- slot suara (kosong)
 ```
 - **Ganti suara:** klik node-nya > seret file (.wav/.ogg/.mp3) ke `Stream`. Volume, pitch, dan bus bisa diatur di node yang sama.
