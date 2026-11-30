@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://bvnaghms52ayh" path="res://assets/ui/asset hud/panel/panel potret.png" id="3_8uki6"]
 
 [node name="PauseMenu" type="Control" unique_id=330150917]
+visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -28,6 +29,8 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="Panel" type="PanelContainer" parent="Center" unique_id=1010656311]
 unique_name_in_owner = true

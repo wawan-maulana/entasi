@@ -9,7 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://1fwhklgrkaoa" path="res://assets/ui/slider_fill.png" id="7_xu1xy"]
 [ext_resource type="Texture2D" uid="uid://iqrg6uxlf2th" path="res://assets/ui/slider_track.png" id="8_g657b"]
 [ext_resource type="Texture2D" uid="uid://ih8mrw605bb0" path="res://assets/ui/panel_dark.png" id="9_u3f20"]
-[ext_resource type="Texture2D" uid="uid://b8e8nb1m4gm23" path="res://assets/ui/panel_container.png" id="10_04gba"]
+[ext_resource type="Texture2D" uid="uid://dmt1lubdn7a4e" path="res://assets/ui/asset hud/panel/panel landscape.png" id="10_mxf76"]
 [ext_resource type="Texture2D" uid="uid://f0j2inwnw4u8" path="res://assets/ui/progress_bg.png" id="11_t0mil"]
 [ext_resource type="Texture2D" uid="uid://dirosxss0pduv" path="res://assets/ui/progress_fill.png" id="12_ialqo"]
 
@@ -101,11 +101,12 @@ content_margin_left = 12.0
 content_margin_top = 12.0
 content_margin_right = 12.0
 content_margin_bottom = 12.0
-texture = ExtResource("10_04gba")
+texture = ExtResource("10_mxf76")
 texture_margin_left = 16.0
 texture_margin_top = 16.0
 texture_margin_right = 16.0
 texture_margin_bottom = 16.0
+region_rect = Rect2(248.33179, 315.443, 2432.8857, 1428.2122)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pifmf"]
 texture = ExtResource("11_t0mil")
