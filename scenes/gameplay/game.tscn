@@ -4,7 +4,7 @@
 [ext_resource type="Resource" path="res://data/resources/game_config.tres" id="2_kek3f"]
 [ext_resource type="PackedScene" path="res://scenes/objects/mutant.tscn" id="3_qeaet"]
 [ext_resource type="PackedScene" path="res://scenes/ui/legend_item.tscn" id="4_245h5"]
-[ext_resource type="Texture2D" uid="uid://b5cvb3gf51st4" path="res://assets/backgrounds/factory_bg.png" id="5_eckd3"]
+[ext_resource type="Texture2D" uid="uid://bk7ifp7a1jav7" path="res://assets/backgrounds/factory_bg.png" id="5_eckd3"]
 [ext_resource type="PackedScene" path="res://scenes/effects/fx_spawn.tscn" id="5_veimp"]
 [ext_resource type="PackedScene" uid="uid://dtslbtwyqjt68" path="res://scenes/ui/hud.tscn" id="6_fqkh8"]
 [ext_resource type="PackedScene" path="res://scenes/effects/fx_success.tscn" id="6_riguj"]
@@ -12,7 +12,7 @@
 [ext_resource type="PackedScene" path="res://scenes/effects/fx_dispatch.tscn" id="7_mx744"]
 [ext_resource type="PackedScene" path="res://scenes/effects/fx_hit.tscn" id="8_ak6f5"]
 [ext_resource type="PackedScene" path="res://scenes/ui/monitor.tscn" id="8_xuj5k"]
-[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="9_8lug7"]
+[ext_resource type="PackedScene" uid="uid://ductie4cgx5wc" path="res://scenes/ui/pause_menu.tscn" id="9_8lug7"]
 [ext_resource type="Texture2D" uid="uid://c02ypnqud3cy6" path="res://assets/particles/soft_dot.png" id="10_4d2o5"]
 [ext_resource type="PackedScene" path="res://scenes/ui/game_over.tscn" id="10_hu12m"]
 [ext_resource type="Texture2D" uid="uid://dqprugousfbg5" path="res://assets/ui/vignette.png" id="13_osruy"]
@@ -123,9 +123,8 @@ grow_vertical = 2
 
 [node name="PauseMenu" parent="." unique_id=1329767448 instance=ExtResource("9_8lug7")]
 unique_name_in_owner = true
+visible = false
 layout_mode = 1
-grow_horizontal = 2
-grow_vertical = 2
 
 [node name="GameOver" parent="." unique_id=897716247 instance=ExtResource("10_hu12m")]
 unique_name_in_owner = true
