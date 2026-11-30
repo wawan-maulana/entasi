@@ -92,6 +92,7 @@ func start_shift() -> void:
 	_pause_menu.close()
 	_factory.set_belt_running(true)
 	_factory.set_spawn_progress(0.0)
+	_hud.reset_lives()
 	_hud.set_score(_score)
 	_hud.set_lives(_lives, config.starting_lives)
 	_hud.show_toast(msg_start, Hud.ToastKind.INFO)
