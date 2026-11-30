@@ -291,7 +291,7 @@ layout_mode = 2
 position = Vector2(11.25, 14.5)
 scale = Vector2(0.015, 0.015)
 sprite_frames = SubResource("SpriteFrames_gwcng")
-animation = &"lose"
+animation = &"static"
 
 [node name="Heart2" type="AnimatedSprite2D" parent="HeaderPanel/HeaderRow/LivesWrap/LivesBox" unique_id=1361806353]
 position = Vector2(46.25, 14.5)

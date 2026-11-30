@@ -7,7 +7,7 @@ signal pause_pressed
 enum ToastKind { INFO, SUCCESS, DANGER }
 
 @export_group("Ikon Nyawa")
-@export var anim_full: StringName = &"full"     # hati penuh (loop)
+@export var anim_full: StringName = &"static"     # hati penuh (loop)
 @export var anim_lose: StringName = &"lose"     # hati pecah (sekali putar, Loop: off)
 @export var anim_empty: StringName = &"empty"   # hati kosong
 ## Jarak antar hati (piksel). Lebar LivesBox menyesuaikan otomatis.
