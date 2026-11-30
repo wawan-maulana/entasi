@@ -106,7 +106,7 @@ texture_margin_left = 16.0
 texture_margin_top = 16.0
 texture_margin_right = 16.0
 texture_margin_bottom = 16.0
-region_rect = Rect2(248.33179, 315.443, 2432.8857, 1428.2122)
+region_rect = Rect2(277.8811, 354.84192, 2363.9375, 1359.2639)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pifmf"]
 texture = ExtResource("11_t0mil")

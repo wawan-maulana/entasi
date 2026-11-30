@@ -232,86 +232,8 @@ toast_danger_style = SubResource("StyleBoxFlat_58qlq")
 toast_danger_color = Color(0.992157, 0.643137, 0.686275, 1)
 
 [node name="HeaderPanel" type="PanelContainer" parent="." unique_id=1125862149]
+visible = false
 layout_mode = 2
-
-[node name="HeaderRow" type="HBoxContainer" parent="HeaderPanel" unique_id=1597398404]
-layout_mode = 2
-theme_override_constants/separation = 14
-
-[node name="Logo" type="TextureRect" parent="HeaderPanel/HeaderRow" unique_id=432633669]
-custom_minimum_size = Vector2(46, 46)
-layout_mode = 2
-mouse_filter = 2
-texture = ExtResource("4_dbhfm")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="TitleBox" type="VBoxContainer" parent="HeaderPanel/HeaderRow" unique_id=1586778691]
-layout_mode = 2
-alignment = 1
-
-[node name="Spacer" type="Control" parent="HeaderPanel/HeaderRow" unique_id=273596231]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="ScoreBox" type="VBoxContainer" parent="HeaderPanel/HeaderRow" unique_id=1535756735]
-layout_mode = 2
-
-[node name="ScoreCaption" type="Label" parent="HeaderPanel/HeaderRow/ScoreBox" unique_id=1441293745]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.580392, 0.639216, 0.721569, 1)
-theme_override_font_sizes/font_size = 12
-text = "AYAM DIKIRIM"
-horizontal_alignment = 1
-
-[node name="ScoreLabel" type="Label" parent="HeaderPanel/HeaderRow/ScoreBox" unique_id=69167429]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_colors/font_color = Color(0.203922, 0.827451, 0.6, 1)
-theme_override_font_sizes/font_size = 32
-text = "0"
-horizontal_alignment = 1
-
-[node name="LivesWrap" type="VBoxContainer" parent="HeaderPanel/HeaderRow" unique_id=1450855136]
-layout_mode = 2
-
-[node name="LivesCaption" type="Label" parent="HeaderPanel/HeaderRow/LivesWrap" unique_id=612880987]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.580392, 0.639216, 0.721569, 1)
-theme_override_font_sizes/font_size = 12
-text = "INTEGRITAS LAB"
-horizontal_alignment = 1
-
-[node name="LivesBox" type="HBoxContainer" parent="HeaderPanel/HeaderRow/LivesWrap" unique_id=353471276]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(40, 40)
-layout_mode = 2
-
-[node name="Heart1" type="AnimatedSprite2D" parent="HeaderPanel/HeaderRow/LivesWrap/LivesBox" unique_id=1407946520]
-position = Vector2(11.25, 14.5)
-scale = Vector2(0.015, 0.015)
-sprite_frames = SubResource("SpriteFrames_gwcng")
-animation = &"lose"
-
-[node name="Heart2" type="AnimatedSprite2D" parent="HeaderPanel/HeaderRow/LivesWrap/LivesBox" unique_id=1361806353]
-position = Vector2(46.25, 14.5)
-scale = Vector2(0.015, 0.015)
-sprite_frames = SubResource("SpriteFrames_gwcng")
-animation = &"lose"
-
-[node name="Heart3" type="AnimatedSprite2D" parent="HeaderPanel/HeaderRow/LivesWrap/LivesBox" unique_id=1308357506]
-position = Vector2(81.25, 14.5)
-scale = Vector2(0.015, 0.015)
-sprite_frames = SubResource("SpriteFrames_gwcng")
-animation = &"lose"
-
-[node name="PauseButton" type="Button" parent="HeaderPanel/HeaderRow" unique_id=1795394204]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(100, 5.675)
-layout_mode = 2
-focus_mode = 0
-theme_override_font_sizes/font_size = 14
-text = "PAUSE [P]"
 
 [node name="ToastPanel" type="PanelContainer" parent="." unique_id=2084824669]
 unique_name_in_owner = true
@@ -326,3 +248,82 @@ theme_override_colors/font_color = Color(0.988235, 0.827451, 0.301961, 1)
 theme_override_font_sizes/font_size = 16
 text = "Siap memulai shift..."
 horizontal_alignment = 1
+
+[node name="HeaderRow" type="HBoxContainer" parent="." unique_id=1597398404]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Logo" type="TextureRect" parent="HeaderRow" unique_id=432633669]
+custom_minimum_size = Vector2(46, 46)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("4_dbhfm")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TitleBox" type="VBoxContainer" parent="HeaderRow" unique_id=1586778691]
+layout_mode = 2
+alignment = 1
+
+[node name="Spacer" type="Control" parent="HeaderRow" unique_id=273596231]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ScoreBox" type="VBoxContainer" parent="HeaderRow" unique_id=1535756735]
+layout_mode = 2
+
+[node name="ScoreCaption" type="Label" parent="HeaderRow/ScoreBox" unique_id=1441293745]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.580392, 0.639216, 0.721569, 1)
+theme_override_font_sizes/font_size = 12
+text = "AYAM DIKIRIM"
+horizontal_alignment = 1
+
+[node name="ScoreLabel" type="Label" parent="HeaderRow/ScoreBox" unique_id=69167429]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.203922, 0.827451, 0.6, 1)
+theme_override_font_sizes/font_size = 32
+text = "0"
+horizontal_alignment = 1
+
+[node name="LivesWrap" type="VBoxContainer" parent="HeaderRow" unique_id=1450855136]
+layout_mode = 2
+
+[node name="LivesCaption" type="Label" parent="HeaderRow/LivesWrap" unique_id=612880987]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.580392, 0.639216, 0.721569, 1)
+theme_override_font_sizes/font_size = 12
+text = "INTEGRITAS LAB"
+horizontal_alignment = 1
+
+[node name="LivesBox" type="HBoxContainer" parent="HeaderRow/LivesWrap" unique_id=353471276]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+
+[node name="Heart1" type="AnimatedSprite2D" parent="HeaderRow/LivesWrap/LivesBox" unique_id=1407946520]
+position = Vector2(11.25, 14.5)
+scale = Vector2(0.015, 0.015)
+sprite_frames = SubResource("SpriteFrames_gwcng")
+animation = &"lose"
+
+[node name="Heart2" type="AnimatedSprite2D" parent="HeaderRow/LivesWrap/LivesBox" unique_id=1361806353]
+position = Vector2(46.25, 14.5)
+scale = Vector2(0.015, 0.015)
+sprite_frames = SubResource("SpriteFrames_gwcng")
+animation = &"lose"
+
+[node name="Heart3" type="AnimatedSprite2D" parent="HeaderRow/LivesWrap/LivesBox" unique_id=1308357506]
+position = Vector2(81.25, 14.5)
+scale = Vector2(0.015, 0.015)
+sprite_frames = SubResource("SpriteFrames_gwcng")
+animation = &"lose"
+
+[node name="PauseButton" type="Button" parent="HeaderRow" unique_id=1795394204]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 5.675)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 14
+text = "PAUSE [P]"
