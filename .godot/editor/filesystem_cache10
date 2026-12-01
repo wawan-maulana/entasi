@@ -1,0 +1,203 @@
+78098b89c88a74ebe8c20117b8754620
+::res://::1796141064
+default_bus_layout.tres::AudioBusLayout::-1::1795908316::0::1::::<><><>0<>0<><>::
+icon.svg::CompressedTexture2D::8893883985289529060::1795859969::1795859975::1::::<><><>0<>0<>442e60c6c8b8d2cae554dc36286dfe91<>res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex::
+README.md::TextFile::-1::1795955165::0::1::::<><><>0<>0<><>::
+::res://assets/::1795955165
+::res://assets/backgrounds/::1795949057
+factory_bg.png::CompressedTexture2D::3154864710434086610::1795908316::1795949057::1::::<><><>0<>0<>b37830fab5d1144ae9989b59897a4810<>res://.godot/imported/factory_bg.png-84aa407da5af610900f6195605abd33a.ctex::
+::res://assets/Button/::1795955713
+Main button.png::CompressedTexture2D::346653895615664441::1795955703::1795955713::1::::<><><>0<>0<>a493ab6626e83c3a89cdd70ecb3516fb<>res://.godot/imported/Main button.png-ce7d361a3af5bdf7b00ce2f964cf5b20.ctex::
+::res://assets/fonts/::1795949035
+README.txt::TextFile::-1::1795908316::0::1::::<><><>0<>0<><>::
+::res://assets/icons/::1795908316
+::res://assets/particles/::1795949057
+soft_dot.png::CompressedTexture2D::6584785360865837927::1795948323::1795949057::1::::<><><>0<>0<>8736294c0ced2fe25357287e644e2221<>res://.godot/imported/soft_dot.png-4fe0419b677c5f9e9760f1bca58a4f0a.ctex::
+star.png::CompressedTexture2D::7057098509502973117::1795948323::1795949057::1::::<><><>0<>0<>2642452f0461e9a2e39fab4a755a4c95<>res://.godot/imported/star.png-ee4e1d7772022e6dfb273bf974b73e9b.ctex::
+::res://assets/sprites/::1795949057
+chicken.png::CompressedTexture2D::7523736688806957065::1795908316::1795949057::1::::<><><>0<>0<>32c76ffcb399a171f14fba93d9289cf0<>res://.godot/imported/chicken.png-59f7714ae4e7458c39776c690183085d.ctex::
+::res://assets/sprites/factory/::1795949057
+belt_tile.png::CompressedTexture2D::2850057814850790986::1795908316::1795949057::1::::<><><>0<>0<>b5629369e26af3658363bb01594a99ab<>res://.godot/imported/belt_tile.png-82ee7d99503707ae03eb062ed2d417d7.ctex::
+dispatch.png::CompressedTexture2D::2809654912742705783::1795908316::1795949057::1::::<><><>0<>0<>66f34fa89e83966c6b802f3bc18bb085<>res://.godot/imported/dispatch.png-47654562bd0a6dae67b906e363b29dbb.ctex::
+incubator.png::CompressedTexture2D::6427671746959571114::1795908316::1795949057::1::::<><><>0<>0<>fa0c522be1e6d25c3dae9b1f261bbed1<>res://.godot/imported/incubator.png-a64d032fbfbfe7404da6a988a097324f.ctex::
+::res://assets/sprites/mutants/::1795949057
+mutant_alchemy.png::CompressedTexture2D::1383215977745170455::1795908316::1795949057::1::::<><><>0<>0<>50809c578fd3243da4ad0d10b48f850e<>res://.godot/imported/mutant_alchemy.png-576b3aa2024d2f6a96012037530fa593.ctex::
+mutant_anatomy.png::CompressedTexture2D::8649117175293096915::1795908316::1795949057::1::::<><><>0<>0<>71de4047bfd0eaf0780c8849c2ba0c3c<>res://.godot/imported/mutant_anatomy.png-64be58847b924042714b455dde57eaef.ctex::
+mutant_dna.png::CompressedTexture2D::428334166386330011::1795908316::1795949057::1::::<><><>0<>0<>58dc439bb7bf84c084798def909d6936<>res://.godot/imported/mutant_dna.png-8a9cabf1120119510fabd0f596d8ad91.ctex::
+mutant_rhythm.png::CompressedTexture2D::3382413597175293014::1795908316::1795949057::1::::<><><>0<>0<>0862c5051c976d5361ccad418325561d<>res://.godot/imported/mutant_rhythm.png-095ed468f80911e90feabaa0563ae939.ctex::
+mutant_terminal.png::CompressedTexture2D::767182364524750004::1795908316::1795949057::1::::<><><>0<>0<>14a312a9a7a6b848879d4bbcfd52e6db<>res://.godot/imported/mutant_terminal.png-5336128bc3b87c9a45d26a1d120785d0.ctex::
+::res://assets/sprites/ui/::1795949057
+heart_empty.png::CompressedTexture2D::536754398291889580::1795908316::1795949057::1::::<><><>0<>0<>5871bf4408f99e53b13fbec43dadd2d1<>res://.godot/imported/heart_empty.png-29aa708a9a4ec35596add8cea4ead63c.ctex::
+heart_full.png::CompressedTexture2D::2669926867981928375::1795908316::1795949057::1::::<><><>0<>0<>a2aeb609a49e2b35504cdece39541ce3<>res://.godot/imported/heart_full.png-0617e428a780e167753737dd0c57a430.ctex::
+logo.png::CompressedTexture2D::946395188126474534::1795908316::1795949057::1::::<><><>0<>0<>b74184a38ab9190cf7a604fa8631cbdb<>res://.godot/imported/logo.png-64600f0c438a710c7afb9c0c52a1a436.ctex::
+::res://assets/ui/::1796045304
+arrow_up.png::CompressedTexture2D::145831751015196351::1795948323::1795949057::1::::<><><>0<>0<>76645d69c5ea1b4d70b775349e45626d<>res://.godot/imported/arrow_up.png-a6a68929c6c2143a10f56161045087a8.ctex::
+button_disabled.png::CompressedTexture2D::8068108216117986951::1795948323::1795949057::1::::<><><>0<>0<>ed221f127611404621c8c9db700228aa<>res://.godot/imported/button_disabled.png-d7a8bf634ba2e9ccc93dac1790d254f8.ctex::
+button_focus.png::CompressedTexture2D::7431184828470028271::1795948323::1795949057::1::::<><><>0<>0<>80cc2c52e70904744809c201475690f6<>res://.godot/imported/button_focus.png-3482a38f5a7dff1020f8d2e58412f5fc.ctex::
+button_hover.png::CompressedTexture2D::6117685388676307006::1795948323::1795949057::1::::<><><>0<>0<>dbca9d96284e2e623983c104049d9642<>res://.godot/imported/button_hover.png-4b92caaef1fac61fa5bd6833aa7648ff.ctex::
+button_normal.png::CompressedTexture2D::3799093664014959081::1795948323::1795949057::1::::<><><>0<>0<>a4301cb31923a5cf5279f00788f0b1ee<>res://.godot/imported/button_normal.png-9335d3ffb214a564bccf03f0b2fd6f86.ctex::
+button_pressed.png::CompressedTexture2D::6607420555457213001::1795948323::1795949057::1::::<><><>0<>0<>1661684e419d2dc56281719d4a5591e2<>res://.godot/imported/button_pressed.png-27151f192e8b65dcdd8e3141b112a622.ctex::
+circle.png::CompressedTexture2D::7889419347553517291::1795948323::1795949057::1::::<><><>0<>0<>4d40ac58c0d09288fd39dd1ad4a79e0c<>res://.godot/imported/circle.png-56c8a136dc4ef80f0ed3434a9d801ecd.ctex::
+panel_container.png::CompressedTexture2D::4712937004118960226::1795948323::1795949057::1::::<><><>0<>0<>d7e750a019a2e6bc96fc6da59348e16d<>res://.godot/imported/panel_container.png-4ecfd41e93bc9365cedbd905a3dffdfc.ctex::
+panel_dark.png::CompressedTexture2D::577987411996566047::1795948323::1795949057::1::::<><><>0<>0<>80f18686339bb46aeef2f59b26e0e3a1<>res://.godot/imported/panel_dark.png-21411c5ff7c0cb033048e7f337290328.ctex::
+progress_bg.png::CompressedTexture2D::403148772699095869::1795948323::1795949057::1::::<><><>0<>0<>4958c39a0ac37754ee3a77ad5827dd2b<>res://.godot/imported/progress_bg.png-2b44fee047626a7d574556863266a1b0.ctex::
+progress_fill.png::CompressedTexture2D::7756750640886969617::1795948323::1795949057::1::::<><><>0<>0<>7975160150bd3685270561ca6564031a<>res://.godot/imported/progress_fill.png-e8c79069f6b068765cd4480a694c5b19.ctex::
+scanlines.png::CompressedTexture2D::7327590569828487231::1795948323::1795949057::1::::<><><>0<>0<>0df1fbeb4f2bd73f4f9d341b156dbad8<>res://.godot/imported/scanlines.png-3fb3ec1102bb101369c54b6a7c0ca504.ctex::
+slider_fill.png::CompressedTexture2D::1836580640279411132::1795948323::1795949057::1::::<><><>0<>0<>39233fd29200621bf8075a0729915589<>res://.godot/imported/slider_fill.png-1e6ce801caa6ce234db1e294ae417206.ctex::
+slider_grabber.png::CompressedTexture2D::8096446125913395702::1795948323::1795949057::1::::<><><>0<>0<>885d1b58742f850dfa26e7189e447562<>res://.godot/imported/slider_grabber.png-06c2d06af282aed2aca6572f399e22a8.ctex::
+slider_track.png::CompressedTexture2D::595585356989560369::1795948323::1795949057::1::::<><><>0<>0<>72d74890c8f1a71d858f6f08f9464da7<>res://.godot/imported/slider_track.png-090fc2208e1d935fe0c8915bdf46dfa6.ctex::
+vignette.png::CompressedTexture2D::8314317458054168886::1795948323::1795949057::1::::<><><>0<>0<>87c18d09c955b45189ce2931edbb130c<>res://.godot/imported/vignette.png-db8367157529955a86b2caae1a10ad16.ctex::
+white_square.png::CompressedTexture2D::2110482621427540095::1795948323::1795949057::1::::<><><>0<>0<>7089f086d0235c116b6a4828355dbb9f<>res://.godot/imported/white_square.png-a463d85c3b18cdeab5e284f4f24b7ab0.ctex::
+::res://assets/ui/asset hud/::1796045304
+::res://assets/ui/asset hud/hati/::1796045338
+hati kosong.png::CompressedTexture2D::361966895276955488::1796045304::1796045338::1::::<><><>0<>0<>1b986d88c197bf5675c04fbd11439e1b<>res://.godot/imported/hati kosong.png-28b83e5cbd348b2ee5c7272a7d545f69.ctex::
+hatii.png::CompressedTexture2D::3210273637198222145::1796045304::1796045337::1::::<><><>0<>0<>45a119319054368ae2c1b129d6660bae<>res://.godot/imported/hatii.png-d15c794cad4b03c4d7e84df9bf3a5a26.ctex::
+::res://assets/ui/asset hud/hati/hati berkurang/::1796045347
+hati berkurang_000.png::CompressedTexture2D::8819548963533878713::1796045304::1796045339::1::::<><><>0<>0<>6164a859276cd3026d7cb3d1e0a54e82<>res://.godot/imported/hati berkurang_000.png-e599e7a63c5b8198b3948b7b0fa53e50.ctex::
+hati berkurang_001.png::CompressedTexture2D::9036902942060856938::1796045304::1796045339::1::::<><><>0<>0<>f24e98cc36e246715af3aeecd00ee534<>res://.godot/imported/hati berkurang_001.png-c2699930aa2b29fc196a82a0e77cc3d4.ctex::
+hati berkurang_002.png::CompressedTexture2D::2208224603486877463::1796045304::1796045340::1::::<><><>0<>0<>4eb6b003cdb0beafef1bf687a23a861b<>res://.godot/imported/hati berkurang_002.png-4b3b7d8726f647574b4d8ea430eddcfc.ctex::
+hati berkurang_003.png::CompressedTexture2D::3254984850790118909::1796045304::1796045341::1::::<><><>0<>0<>843e72ca2355b8a0a761c1efd5baefdb<>res://.godot/imported/hati berkurang_003.png-8f380d5afc137a6a165f273b72026f56.ctex::
+hati berkurang_004.png::CompressedTexture2D::627090598328866034::1796045304::1796045341::1::::<><><>0<>0<>30a6a57d93785d90d067e48b029910f1<>res://.godot/imported/hati berkurang_004.png-e98a7e01cf776fbb604df25ff0cf7d68.ctex::
+hati berkurang_005.png::CompressedTexture2D::1650614291539076403::1796045304::1796045341::1::::<><><>0<>0<>4778add4966dbd896df322ea5b8eafdf<>res://.godot/imported/hati berkurang_005.png-4f8f4d7c27f140131713ff3a46ba2fd3.ctex::
+hati berkurang_006.png::CompressedTexture2D::1659126296668863521::1796045304::1796045341::1::::<><><>0<>0<>020422ad0fc909a04b0b491770d9d1c2<>res://.godot/imported/hati berkurang_006.png-d0d9cbf3ffaf376e42e9d260817c43cd.ctex::
+hati berkurang_007.png::CompressedTexture2D::7381041165792620074::1796045304::1796045341::1::::<><><>0<>0<>6c324944209c9ced01c7ee8343f05d9f<>res://.godot/imported/hati berkurang_007.png-c3c6b98275a1ceb5d66a137e0dab9bc6.ctex::
+hati berkurang_008.png::CompressedTexture2D::7432597476718283855::1796045304::1796045342::1::::<><><>0<>0<>a0b4a501af5d6d43727da877e1652613<>res://.godot/imported/hati berkurang_008.png-dcdfe7cc4b303e56533c2c5f12193ca6.ctex::
+hati berkurang_009.png::CompressedTexture2D::3523837287035583449::1796045304::1796045342::1::::<><><>0<>0<>a98d8358212a51f1681c30704b6e2f77<>res://.godot/imported/hati berkurang_009.png-f25a0c44e99dee5d6806b48686de82da.ctex::
+hati berkurang_010.png::CompressedTexture2D::5308695400373578252::1796045304::1796045343::1::::<><><>0<>0<>8fce8c110f330301d6f8bbe6c30a9116<>res://.godot/imported/hati berkurang_010.png-0905e74ad6847bef6ce72a626409b8e3.ctex::
+hati berkurang_011.png::CompressedTexture2D::7707652177429621065::1796045304::1796045343::1::::<><><>0<>0<>bdd860ff5de01c6e14f51de9368c4333<>res://.godot/imported/hati berkurang_011.png-f169a287cc4c2724e4f71f1c6bb67748.ctex::
+hati berkurang_012.png::CompressedTexture2D::11407524522562003::1796045304::1796045343::1::::<><><>0<>0<>af873207f37a9ec70b5c86e6ada8636b<>res://.godot/imported/hati berkurang_012.png-a7f1f75a1836251c3e7043c11917c1c7.ctex::
+hati berkurang_013.png::CompressedTexture2D::990717670359085790::1796045304::1796045344::1::::<><><>0<>0<>cb94336e295171dcbf23211fba0900cd<>res://.godot/imported/hati berkurang_013.png-c3a12f7c6e36f128a51c3f726da278b0.ctex::
+hati berkurang_014.png::CompressedTexture2D::646417413821348846::1796045304::1796045344::1::::<><><>0<>0<>23db0f90ebde67898cc4c1dbafbde2b1<>res://.godot/imported/hati berkurang_014.png-6129379003a55f3fb952934063e366ec.ctex::
+hati berkurang_015.png::CompressedTexture2D::2795964512740281771::1796045304::1796045344::1::::<><><>0<>0<>f826ce974afeef9d7c935c488eb2b380<>res://.godot/imported/hati berkurang_015.png-eddea50e61041de887b20903e9a05e91.ctex::
+hati berkurang_016.png::CompressedTexture2D::6127973463149601746::1796045304::1796045347::1::::<><><>0<>0<>4bde4811b6791beba7bcd4d755aa8819<>res://.godot/imported/hati berkurang_016.png-7666182e105e2455ee5d68053fa148bb.ctex::
+hati berkurang_017.png::CompressedTexture2D::5332060149638300492::1796045304::1796045347::1::::<><><>0<>0<>7d0bff7b0d940c2a1621b8462d7e39af<>res://.godot/imported/hati berkurang_017.png-8d0ac9c4b44ee3dcd1aad99bfff33987.ctex::
+hati berkurang_018.png::CompressedTexture2D::7974251953399035232::1796045304::1796045347::1::::<><><>0<>0<>1cc8d1a84e9d9cdaa41bfe5af2c36a73<>res://.godot/imported/hati berkurang_018.png-b3381f23193624464586203518b6dc78.ctex::
+hati berkurang_019.png::CompressedTexture2D::2530714933439800459::1796045304::1796045347::1::::<><><>0<>0<>25f048cb30ea6a03767570d3a4324904<>res://.godot/imported/hati berkurang_019.png-786e08af5955b5607120da3b058a690d.ctex::
+hati berkurang_020.png::CompressedTexture2D::4636662471619196119::1796045304::1796045330::1::::<><><>0<>0<>9db7ca4561b302b87899bb1394ea50c1<>res://.godot/imported/hati berkurang_020.png-4bd8e27ca79c9b0b0d165e52b81ffe43.ctex::
+hati berkurang_021.png::CompressedTexture2D::1150609792026868868::1796045304::1796045329::1::::<><><>0<>0<>d73653ebb3506ce83e58d3a500a4432b<>res://.godot/imported/hati berkurang_021.png-5a410c676108b8038d6043fbc32e6c28.ctex::
+hati berkurang_022.png::CompressedTexture2D::3691138012728075400::1796045304::1796045330::1::::<><><>0<>0<>65fd6c62b6e538f845032f61febefdd6<>res://.godot/imported/hati berkurang_022.png-954c7ee1482f2d94a8b9d7e8dec5ffb6.ctex::
+hati berkurang_023.png::CompressedTexture2D::1227445791432466146::1796045304::1796045330::1::::<><><>0<>0<>4bf0c1ce5693ed9eb48a64160e930873<>res://.godot/imported/hati berkurang_023.png-2eef6d933c07654b83b15e32698912cb.ctex::
+hati berkurang_024.png::CompressedTexture2D::5807007782281121975::1796045304::1796045330::1::::<><><>0<>0<>81b58ae67b24472984423c4efbe48362<>res://.godot/imported/hati berkurang_024.png-8f1aa8f6381e06128aeb4a5f90972a29.ctex::
+hati berkurang_025.png::CompressedTexture2D::5307857173656271285::1796045304::1796045330::1::::<><><>0<>0<>d2e2987a16c4cbe64f971e0a8ccc2626<>res://.godot/imported/hati berkurang_025.png-5a4fd378935b818df37ef33135f139fa.ctex::
+hati berkurang_026.png::CompressedTexture2D::1926215172828176005::1796045304::1796045334::1::::<><><>0<>0<>09c9f0b1035f281fdcb644391e424c2e<>res://.godot/imported/hati berkurang_026.png-b44a514a3d6c9d8fd22291ecf1474a25.ctex::
+hati berkurang_027.png::CompressedTexture2D::805772794607271625::1796045304::1796045334::1::::<><><>0<>0<>7e0e6887f699cd3bb5a71a8e29995564<>res://.godot/imported/hati berkurang_027.png-e93008481d8123df7f0a1303b3198aa4.ctex::
+hati berkurang_028.png::CompressedTexture2D::6057696587882553550::1796045304::1796045335::1::::<><><>0<>0<>90f735829a104df7bc2382eff7c24eeb<>res://.godot/imported/hati berkurang_028.png-0d3f4dcc28828139efb333f0dc7d2487.ctex::
+hati berkurang_029.png::CompressedTexture2D::844271043846096823::1796045304::1796045335::1::::<><><>0<>0<>f04c5985f0a92054b48a7bb99ebaa3ec<>res://.godot/imported/hati berkurang_029.png-ed01840127f988c9487198369c288510.ctex::
+hati berkurang_030.png::CompressedTexture2D::2608608891937166580::1796045304::1796045335::1::::<><><>0<>0<>58dc67d0a0d34f095bb9db38799dcacf<>res://.godot/imported/hati berkurang_030.png-f3d65adef3ef123697490319083ea32f.ctex::
+hati berkurang_031.png::CompressedTexture2D::6421060605832722714::1796045304::1796045335::1::::<><><>0<>0<>54ef28522e546c9bd8b43b80e064211e<>res://.godot/imported/hati berkurang_031.png-b6bc19c90f80e7429cf2ceafda6bc450.ctex::
+hati berkurang_032.png::CompressedTexture2D::463213626737445068::1796045304::1796045339::1::::<><><>0<>0<>dc412b3635513baf93f0e790a1f8f006<>res://.godot/imported/hati berkurang_032.png-4b58943fc4e3474d4eec332ad801ef45.ctex::
+hati berkurang_033.png::CompressedTexture2D::4045266050171982170::1796045304::1796045339::1::::<><><>0<>0<>6da9eb3b35be82b51165b28ef0042a1f<>res://.godot/imported/hati berkurang_033.png-638ec05a8a3f0af728e7a8fb85a589b8.ctex::
+hati berkurang_034.png::CompressedTexture2D::865019365594614966::1796045304::1796045337::1::::<><><>0<>0<>386331e2555feaee6e3105bf04abe540<>res://.godot/imported/hati berkurang_034.png-806ce4711140fd2c55e8029445686a09.ctex::
+hati berkurang_035.png::CompressedTexture2D::1031153586476995449::1796045304::1796045338::1::::<><><>0<>0<>a1b272cf36b5f00129c8f7360a90622e<>res://.godot/imported/hati berkurang_035.png-9fb20ee0b4124fb1ce41a32a7dc24f54.ctex::
+::res://assets/ui/asset hud/panel/::1796045340
+panel landscape.png::CompressedTexture2D::8042350689774454094::1796045304::1796045339::1::::<><><>0<>0<>5405e9a6a5da4f941f25de91245477db<>res://.godot/imported/panel landscape.png-67eda0bce1069c36c76d43f190db7402.ctex::
+panel potret.png::CompressedTexture2D::3887234412718081327::1796045304::1796045340::1::::<><><>0<>0<>63f69b927d30ff9d20fb0acc472d8b6d<>res://.godot/imported/panel potret.png-2dd2c7b9b30bcd2c0891f0f7f70bf1ae.ctex::
+::res://audio/::1795949035
+::res://audio/music/::1795949057
+game_loop.wav::AudioStreamWAV::5673904900076593139::1795948324::1795949057::1::::<><><>0<>0<>eade25eb2a1d341588248303efecdf8f<>res://.godot/imported/game_loop.wav-bf5c157ab7d486fae70d19949111810b.sample::
+menu_loop.wav::AudioStreamWAV::4094621703873149311::1795948323::1795949057::1::::<><><>0<>0<>8712a4966a908fdfe40cf1c29e75c761<>res://.godot/imported/menu_loop.wav-fa5231679ab709954b4d3947192f419c.sample::
+README.txt::TextFile::-1::1795908316::0::1::::<><><>0<>0<><>::
+::res://audio/sfx/::1795949057
+click.wav::AudioStreamWAV::5351044671806288880::1795908316::1795949057::1::::<><><>0<>0<>4ffc7b38d3be874bd708a643eeb0e958<>res://.godot/imported/click.wav-3dd6a35a4ee1d0d03c5cd8217dbf9d5d.sample::
+coin.wav::AudioStreamWAV::3000248360136671633::1795948323::1795949057::1::::<><><>0<>0<>3763618d532df0dd218caf92c7c62fe4<>res://.godot/imported/coin.wav-5b4ac6f94c17da9cce3726cce99d30c9.sample::
+error.wav::AudioStreamWAV::7156090957562979168::1795908316::1795949057::1::::<><><>0<>0<>c5e9a239b16cb4da2ddbc1b8c5a65b25<>res://.godot/imported/error.wav-7eb5744d3a2777e5b0632fd46f8b0009.sample::
+game_over.wav::AudioStreamWAV::46480622651969384::1795948323::1795949057::1::::<><><>0<>0<>efc44cdb7825f9e68209f36e1b89cf4a<>res://.godot/imported/game_over.wav-c6b49f489bf895be2bd8ee640526db0b.sample::
+spawn.wav::AudioStreamWAV::5286282055678117652::1795908316::1795949057::1::::<><><>0<>0<>6a4e07712be412fd2b0009df36794144<>res://.godot/imported/spawn.wav-08a39f0ce98b1e2fe4d22fe8e04dbd59.sample::
+start.wav::AudioStreamWAV::5417194878891379763::1795948323::1795949057::1::::<><><>0<>0<>b90115dc92d8cec8cc941748e9a75b0f<>res://.godot/imported/start.wav-dd9aea0edbaf0f88c65f7c9011456471.sample::
+success.wav::AudioStreamWAV::6971461142461828040::1795908316::1795949057::1::::<><><>0<>0<>a7777904cf8cc13534a13d857ffd49b7<>res://.godot/imported/success.wav-41c418220099026dee94da7f96ef962e.sample::
+tick.wav::AudioStreamWAV::6149807254176331697::1795948323::1795949057::1::::<><><>0<>0<>bd024afd79f6ef837e8207b08e0e3d2a<>res://.godot/imported/tick.wav-d7cf09222a83ed873ffdcd279ab3364a.sample::
+ui_click.wav::AudioStreamWAV::2829580907291745826::1795948323::1795949057::1::::<><><>0<>0<>7363b89c5ad1288157304776a59c61a3<>res://.godot/imported/ui_click.wav-6822f1c51fb857a25faeb9068f7692f4.sample::
+ui_hover.wav::AudioStreamWAV::2844551177481163748::1795948323::1795949057::1::::<><><>0<>0<>2aa7fb0442e8e355249596050e3735b7<>res://.godot/imported/ui_hover.wav-419c5c644644b99c4ad81dfbd852a852.sample::
+whoosh.wav::AudioStreamWAV::6396861841158056242::1795948323::1795949057::1::::<><><>0<>0<>b2d052821466207ee37fc3db72fefff5<>res://.godot/imported/whoosh.wav-a7f499b91bc94e9d46b6ba0ae01a8a4a.sample::
+zap.wav::AudioStreamWAV::7168880698729496904::1795908316::1795949057::1::::<><><>0<>0<>4f7e6b211190bb8a646effda25398414<>res://.godot/imported/zap.wav-cadb1870f8ce90944b980b8951d70ac1.sample::
+::res://audio/voice/::1795949035
+README.txt::TextFile::-1::1795908316::0::1::::<><><>0<>0<><>::
+::res://data/::1795949035
+::res://data/configs/::1795908316
+::res://data/resources/::1796046769
+game_config.tres::Resource/GameConfig::-1::1795908436::0::1::::<><><>0<>0<><>::res://assets/sprites/chicken.png<>res://scripts/data/mutant_type.gd<>res://data/resources/mutants/mutant_dna.tres<>res://data/resources/mutants/mutant_anatomy.tres<>res://data/resources/mutants/mutant_rhythm.tres<>res://data/resources/mutants/mutant_alchemy.tres<>res://data/resources/mutants/mutant_terminal.tres<>res://scripts/data/game_config.gd
+ui_theme.tres::Theme::8560417986868636839::1796046769::0::1::::<><><>0<>0<><>::uid://dm7itfp6vrj00::::res://assets/ui/button_disabled.png<>uid://dd4yr733jekep::::res://assets/ui/button_focus.png<>uid://ctfpncshkivi1::::res://assets/ui/button_hover.png<>uid://buekrulosxprt::::res://assets/ui/button_normal.png<>uid://c1exism4ednxp::::res://assets/ui/button_pressed.png<>uid://dnl8jxhk0dkiw::::res://assets/ui/slider_grabber.png<>uid://1fwhklgrkaoa::::res://assets/ui/slider_fill.png<>uid://iqrg6uxlf2th::::res://assets/ui/slider_track.png<>uid://ih8mrw605bb0::::res://assets/ui/panel_dark.png<>uid://dmt1lubdn7a4e::::res://assets/ui/asset hud/panel/panel landscape.png<>uid://f0j2inwnw4u8::::res://assets/ui/progress_bg.png<>uid://dirosxss0pduv::::res://assets/ui/progress_fill.png
+::res://data/resources/mutants/::1795949035
+mutant_alchemy.tres::Resource/MutantType::-1::1795908436::0::1::::<><><>0<>0<><>::res://scenes/minigames/minigame_alchemy.tscn<>res://scripts/data/mutant_type.gd<>res://assets/sprites/mutants/mutant_alchemy.png
+mutant_anatomy.tres::Resource/MutantType::-1::1795908436::0::1::::<><><>0<>0<><>::res://scenes/minigames/minigame_anatomy.tscn<>res://scripts/data/mutant_type.gd<>res://assets/sprites/mutants/mutant_anatomy.png
+mutant_dna.tres::Resource/MutantType::-1::1795908436::0::1::::<><><>0<>0<><>::res://scenes/minigames/minigame_dna.tscn<>res://scripts/data/mutant_type.gd<>res://assets/sprites/mutants/mutant_dna.png
+mutant_rhythm.tres::Resource/MutantType::-1::1795908436::0::1::::<><><>0<>0<><>::res://scenes/minigames/minigame_rhythm.tscn<>res://scripts/data/mutant_type.gd<>res://assets/sprites/mutants/mutant_rhythm.png
+mutant_terminal.tres::Resource/MutantType::-1::1795908436::0::1::::<><><>0<>0<><>::res://scenes/minigames/minigame_terminal.tscn<>res://scripts/data/mutant_type.gd<>res://assets/sprites/mutants/mutant_terminal.png
+::res://scenes/::1795949035
+::res://scenes/effects/::1795949035
+fx_dispatch.tscn::PackedScene::-1::1795948507::0::1::::<><><>0<>0<><>::res://assets/particles/star.png<>res://scripts/objects/burst_fx.gd
+fx_hit.tscn::PackedScene::-1::1795948507::0::1::::<><><>0<>0<><>::res://assets/particles/star.png<>res://scripts/objects/burst_fx.gd
+fx_spawn.tscn::PackedScene::-1::1795948507::0::1::::<><><>0<>0<><>::res://assets/particles/soft_dot.png<>res://scripts/objects/burst_fx.gd
+fx_success.tscn::PackedScene::-1::1795948507::0::1::::<><><>0<>0<><>::res://assets/particles/star.png<>res://scripts/objects/burst_fx.gd
+::res://scenes/gameplay/::1796046968
+factory_view.tscn::PackedScene::-1::1795948507::0::1::::<><><>0<>0<><>::res://scripts/gameplay/factory_view.gd<>res://scenes/ui/floating_text.tscn<>res://scripts/objects/conveyor_belt.gd<>res://assets/sprites/factory/belt_tile.png<>res://assets/sprites/factory/incubator.png<>res://assets/sprites/factory/dispatch.png<>res://assets/ui/circle.png
+game.tscn::PackedScene::8429236816821442336::1796046968::0::1::::<><><>0<>0<><>::uid://da7ced0l88qjb::::res://scripts/gameplay/game_controller.gd<>res://data/resources/game_config.tres<>res://scenes/objects/mutant.tscn<>res://scenes/ui/legend_item.tscn<>uid://bk7ifp7a1jav7::::res://assets/backgrounds/factory_bg.png<>res://scenes/effects/fx_spawn.tscn<>uid://dtslbtwyqjt68::::res://scenes/ui/hud.tscn<>res://scenes/effects/fx_success.tscn<>res://scenes/gameplay/factory_view.tscn<>res://scenes/effects/fx_dispatch.tscn<>res://scenes/effects/fx_hit.tscn<>res://scenes/ui/monitor.tscn<>uid://ductie4cgx5wc::::res://scenes/ui/pause_menu.tscn<>uid://c02ypnqud3cy6::::res://assets/particles/soft_dot.png<>res://scenes/ui/game_over.tscn<>uid://dqprugousfbg5::::res://assets/ui/vignette.png
+::res://scenes/main/::1796045299
+audio_manager.tscn::PackedScene::-1::1795948507::0::1::::<><><>0<>0<><>::res://scripts/managers/audio_manager.gd<>res://audio/music/menu_loop.wav<>res://audio/sfx/click.wav<>res://audio/sfx/zap.wav<>res://audio/music/game_loop.wav<>res://audio/sfx/error.wav<>res://audio/sfx/success.wav<>res://audio/sfx/spawn.wav<>res://audio/sfx/ui_hover.wav<>res://audio/sfx/ui_click.wav<>res://audio/sfx/whoosh.wav<>res://audio/sfx/tick.wav<>res://audio/sfx/game_over.wav<>res://audio/sfx/start.wav<>res://audio/sfx/coin.wav
+main_menu.tscn::PackedScene::3537669948410674973::1796045299::0::1::::<><><>0<>0<><>::uid://bh4u0xnsk78yn::::res://scripts/ui/main_menu.gd<>uid://b5cvb3gf51st4::::res://assets/backgrounds/factory_bg.png<>uid://djmbli6527lp2::::res://assets/sprites/ui/logo.png<>uid://c02ypnqud3cy6::::res://assets/particles/soft_dot.png<>res://scenes/ui/settings_panel.tscn<>uid://e66lr5uv3jg0::::res://assets/Button/Main button.png
+scene_transition.tscn::PackedScene::-1::1795948495::0::1::::<><><>0<>0<><>::res://scripts/managers/scene_transition.gd<>res://assets/ui/white_square.png
+::res://scenes/minigames/::1795949035
+dna_row.tscn::PackedScene::-1::1795948507::0::1::::<><><>0<>0<><>::res://scripts/minigames/dna_row.gd<>res://assets/ui/white_square.png
+minigame_alchemy.tscn::PackedScene::-1::1795908436::0::1::::<><><>0<>0<><>::res://scripts/minigames/minigame_alchemy.gd
+minigame_anatomy.tscn::PackedScene::-1::1795908436::0::1::::<><><>0<>0<><>::res://scripts/minigames/minigame_anatomy.gd
+minigame_dna.tscn::PackedScene::-1::1795908436::0::1::::<><><>0<>0<><>::res://scripts/minigames/minigame_dna.gd
+minigame_rhythm.tscn::PackedScene::-1::1795948507::0::1::::<><><>0<>0<><>::res://scripts/minigames/minigame_rhythm.gd<>res://assets/ui/white_square.png
+minigame_terminal.tscn::PackedScene::-1::1795948507::0::1::::<><><>0<>0<><>::res://scripts/minigames/minigame_terminal.gd<>res://scenes/minigames/terminal_slot.tscn<>res://scripts/minigames/arrow_button.gd<>res://scripts/utilities/arrow_icon.gd<>res://assets/ui/arrow_up.png
+recipe_badge.tscn::PackedScene::-1::1795908436::0::1::::<><><>0<>0<><>::
+terminal_slot.tscn::PackedScene::-1::1795948507::0::1::::<><><>0<>0<><>::res://scripts/minigames/terminal_slot.gd<>res://scripts/utilities/arrow_icon.gd<>res://assets/ui/arrow_up.png
+::res://scenes/objects/::1795949035
+mutant.tscn::PackedScene::-1::1795948507::0::1::::<><><>0<>0<><>::res://scripts/objects/mutant_entity.gd<>res://assets/sprites/chicken.png<>res://assets/ui/circle.png
+::res://scenes/ui/::1796047366
+floating_text.tscn::PackedScene::-1::1795948507::0::1::::<><><>0<>0<><>::res://scripts/ui/floating_text.gd
+game_over.tscn::PackedScene::-1::1795948507::0::1::::<><><>0<>0<><>::res://scripts/ui/game_over_screen.gd<>res://assets/ui/white_square.png
+hud.tscn::PackedScene::8530679585530888659::1796047366::0::1::::<><><>0<>0<><>::uid://b5k22m2smnbiw::::res://scripts/ui/hud.gd<>uid://fflsoodlpn6g::::res://assets/ui/asset hud/hati/hati kosong.png<>uid://nqo8w8057txm::::res://assets/sprites/ui/logo.png<>uid://dxwixhn2l5x58::::res://assets/ui/asset hud/hati/hati berkurang/hati berkurang_000.png<>uid://d10sqav8vpyr7::::res://assets/ui/asset hud/hati/hati berkurang/hati berkurang_001.png<>uid://6pxev5xgfl88::::res://assets/ui/asset hud/hati/hati berkurang/hati berkurang_002.png<>uid://bmm0eiom3k25f::::res://assets/ui/asset hud/hati/hati berkurang/hati berkurang_003.png<>uid://i61dcwnx8rxi::::res://assets/ui/asset hud/hati/hati berkurang/hati berkurang_004.png<>uid://xrtm16drvdj4::::res://assets/ui/asset hud/hati/hati berkurang/hati berkurang_005.png<>uid://xvxtkjckbxmf::::res://assets/ui/asset hud/hati/hati berkurang/hati berkurang_006.png<>uid://ddfow1cvkbul3::::res://assets/ui/asset hud/hati/hati berkurang/hati berkurang_007.png<>uid://dd5n2aqa8sost::::res://assets/ui/asset hud/hati/hati berkurang/hati berkurang_008.png<>uid://bqg8c5t1uq7tt::::res://assets/ui/asset hud/hati/hati berkurang/hati berkurang_009.png<>uid://chvto451esb8w::::res://assets/ui/asset hud/hati/hati berkurang/hati berkurang_010.png<>uid://dh2v51ql1sp5b::::res://assets/ui/asset hud/hati/hati berkurang/hati berkurang_011.png<>uid://fr46t3dquat::::res://assets/ui/asset hud/hati/hati berkurang/hati berkurang_012.png<>uid://od58fouwme11::::res://assets/ui/asset hud/hati/hati berkurang/hati berkurang_013.png<>uid://jhenu24k25xq::::res://assets/ui/asset hud/hati/hati berkurang/hati berkurang_014.png<>uid://bf3nek303la40::::res://assets/ui/asset hud/hati/hati berkurang/hati berkurang_015.png<>uid://ctko3e0fxrxmg::::res://assets/ui/asset hud/hati/hati berkurang/hati berkurang_016.png<>uid://ch75is5qwxr05::::res://assets/ui/asset hud/hati/hati berkurang/hati berkurang_017.png<>uid://dlu1085u24lp5::::res://assets/ui/asset hud/hati/hati berkurang/hati berkurang_018.png<>uid://bcb5rga3svwdf::::res://assets/ui/asset hud/hati/hati berkurang/hati berkurang_019.png<>uid://b7cbfhoqpxq8n::::res://assets/ui/asset hud/hati/hati berkurang/hati berkurang_020.png<>uid://qnmm0xvfldwe::::res://assets/ui/asset hud/hati/hati berkurang/hati berkurang_021.png<>uid://bsuarem4sb8jk::::res://assets/ui/asset hud/hati/hati berkurang/hati berkurang_022.png<>uid://rqt385r6n3du::::res://assets/ui/asset hud/hati/hati berkurang/hati berkurang_023.png<>uid://coy7tmv3oicgd::::res://assets/ui/asset hud/hati/hati berkurang/hati berkurang_024.png<>uid://chvfvq1rqlqo8::::res://assets/ui/asset hud/hati/hati berkurang/hati berkurang_025.png<>uid://2pcqn0d60n8x::::res://assets/ui/asset hud/hati/hati berkurang/hati berkurang_026.png<>uid://lqk7v8151fd6::::res://assets/ui/asset hud/hati/hati berkurang/hati berkurang_027.png<>uid://csknm3xs2de8u::::res://assets/ui/asset hud/hati/hati berkurang/hati berkurang_028.png<>uid://ma8ax8jc6ffb::::res://assets/ui/asset hud/hati/hati berkurang/hati berkurang_029.png<>uid://bdfvn34uvxce3::::res://assets/ui/asset hud/hati/hati berkurang/hati berkurang_030.png<>uid://cxqn6vewppqm1::::res://assets/ui/asset hud/hati/hati berkurang/hati berkurang_031.png<>uid://guncch7o8jpc::::res://assets/ui/asset hud/hati/hati berkurang/hati berkurang_032.png<>uid://bxvs68uhcra31::::res://assets/ui/asset hud/hati/hati berkurang/hati berkurang_033.png<>uid://mla0in8upcig::::res://assets/ui/asset hud/hati/hati berkurang/hati berkurang_034.png<>uid://oxq7i7gocefp::::res://assets/ui/asset hud/hati/hati berkurang/hati berkurang_035.png<>uid://bl0c0c4vbpoxt::::res://assets/ui/asset hud/hati/hatii.png
+legend_item.tscn::PackedScene::-1::1795908436::0::1::::<><><>0<>0<><>::
+monitor.tscn::PackedScene::-1::1795948507::0::1::::<><><>0<>0<><>::res://scripts/ui/monitor_screen.gd<>res://assets/sprites/chicken.png<>res://assets/ui/white_square.png<>res://assets/ui/circle.png<>res://assets/ui/scanlines.png
+pause_menu.tscn::PackedScene::8568335843554429310::1796045850::0::1::::<><><>0<>0<><>::uid://7aekg50qxmjl::::res://scripts/ui/pause_menu.gd<>res://scenes/ui/settings_panel.tscn<>uid://5clltsiitjrb::::res://assets/ui/white_square.png<>uid://bvnaghms52ayh::::res://assets/ui/asset hud/panel/panel potret.png
+settings_panel.tscn::PackedScene::-1::1795948507::0::1::::<><><>0<>0<><>::res://scripts/ui/settings_panel.gd<>res://assets/ui/white_square.png
+::res://scripts/::1795949035
+::res://scripts/data/::1795949056
+game_config.gd::GDScript::4419920132001066779::1795908316::0::1::::GameConfig<>Resource<><>0<>0<><>::
+mutant_type.gd::GDScript::8348318093514388650::1795908316::0::1::::MutantType<>Resource<><>0<>0<><>::
+::res://scripts/gameplay/::1796045305
+factory_view.gd::GDScript::8167054007470857108::1795948383::0::1::::FactoryView<>Control<><>0<>0<><>::
+game_controller.gd::GDScript::7225450913105733931::1796045305::0::1::::GameController<>Control<><>0<>0<><>::
+::res://scripts/managers/::1795949056
+audio_manager.gd::GDScript::1890409253336947563::1795948495::0::1::::<>Node<><>0<>0<><>::
+scene_transition.gd::GDScript::8579673785171141939::1795948351::0::1::::<>CanvasLayer<><>0<>0<><>::
+ui_juice.gd::GDScript::7725924213671644433::1795948351::0::1::::<>Node<><>0<>0<><>::
+::res://scripts/minigames/::1795949056
+arrow_button.gd::GDScript::4162495924489607581::1795908352::0::1::::ArrowButton<>Button<><>0<>0<><>::
+chemical_button.gd::GDScript::4588436201157361377::1795908352::0::1::::ChemicalButton<>Button<><>0<>0<><>::
+dna_row.gd::GDScript::8077768537687017735::1795948383::0::1::::DnaRow<>PanelContainer<><>0<>0<><>::
+minigame_alchemy.gd::GDScript::1705669845949702486::1795948383::0::1::::<>MinigameBase<><>0<>0<><>::
+minigame_anatomy.gd::GDScript::3116147190156200421::1795948383::0::1::::<>MinigameBase<><>0<>0<><>::
+minigame_base.gd::GDScript::5640040025279067197::1795908352::0::1::::MinigameBase<>Control<><>0<>0<><>::
+minigame_dna.gd::GDScript::9049170316297940338::1795948383::0::1::::<>MinigameBase<><>0<>0<><>::
+minigame_rhythm.gd::GDScript::3658144242815025351::1795948383::0::1::::<>MinigameBase<><>0<>0<><>::
+minigame_terminal.gd::GDScript::4250314860324748658::1795948383::0::1::::<>MinigameBase<><>0<>0<><>::
+recipe_badge.gd::GDScript::7461432625296379942::1795908352::0::1::::RecipeBadge<>Label<><>0<>0<><>::
+terminal_slot.gd::GDScript::2171729596116356430::1795908352::0::1::::TerminalSlot<>Panel<><>0<>0<><>::
+::res://scripts/objects/::1795949056
+burst_fx.gd::GDScript::9007902663741807501::1795948351::0::1::::BurstFx<>CPUParticles2D<><>0<>0<><>::
+conveyor_belt.gd::GDScript::8914854226004226807::1795908375::0::1::::ConveyorBelt<>Control<><>0<>0<><>::
+mutant_entity.gd::GDScript::4720293739367795501::1795948426::0::1::::MutantEntity<>Control<><>0<>0<><>::
+::res://scripts/ui/::1796047366
+floating_text.gd::GDScript::6964289631685161326::1795948351::0::1::::FloatingText<>Label<><>0<>0<><>::
+game_over_screen.gd::GDScript::1273772267765581397::1795948383::0::1::::GameOverScreen<>Control<><>0<>0<><>::
+hud.gd::GDScript::4514418018439104082::1796047366::0::1::::Hud<>VBoxContainer<><>0<>0<><>::
+legend_item.gd::GDScript::7675449441423084986::1795908352::0::1::::LegendItem<>PanelContainer<><>0<>0<><>::
+main_menu.gd::GDScript::2938869757682021345::1795955165::0::1::::MainMenu<>Control<><>0<>0<><>::
+monitor_screen.gd::GDScript::2872888859047203088::1795948383::0::1::::MonitorScreen<>Control<><>0<>0<><>::
+pause_menu.gd::GDScript::2246304084969569605::1795948383::0::1::::PauseMenu<>Control<><>0<>0<><>::
+settings_panel.gd::GDScript::2014740997074077801::1795908316::0::1::::SettingsPanel<>Control<><>0<>0<><>::
+::res://scripts/utilities/::1795949056
+arrow_icon.gd::GDScript::7508318060152515451::1795948351::0::1::::ArrowIcon<>Control<><>0<>0<><>::
+juice.gd::GDScript::252573388334043964::1795948351::0::1::::Juice<>RefCounted<><>0<>0<><>::
+save_data.gd::GDScript::2418712937838947795::1795948351::0::1::::SaveData<>RefCounted<><>0<>0<><>::
+ui_util.gd::GDScript::3672271929722884659::1795908316::0::1::::UiUtil<>RefCounted<><>0<>0<><>::
+::res://tests/::1795949056
+screenshot.gd::GDScript::2322165746705352969::1795908316::0::1::::<>Node<><>0<>0<><>::
+screenshot.tscn::PackedScene::-1::1795908316::0::1::::<><><>0<>0<><>::res://tests/screenshot.gd
+smoke_test.gd::GDScript::3382041739946211237::1795948647::0::1::::<>Node<><>0<>0<><>::
+smoke_test.tscn::PackedScene::-1::1795908316::0::1::::<><><>0<>0<><>::res://tests/smoke_test.gd
