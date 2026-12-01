@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="GameConfig" load_steps=9 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/chicken.png" id="1_37fhr"]
+[ext_resource type="Script" path="res://scripts/data/mutant_type.gd" id="2_b1ttv"]
+[ext_resource type="Resource" path="res://data/resources/mutants/mutant_dna.tres" id="3_4ygnh"]
+[ext_resource type="Resource" path="res://data/resources/mutants/mutant_anatomy.tres" id="4_yy43k"]
+[ext_resource type="Resource" path="res://data/resources/mutants/mutant_rhythm.tres" id="5_ptlfq"]
+[ext_resource type="Resource" path="res://data/resources/mutants/mutant_alchemy.tres" id="6_xskn0"]
+[ext_resource type="Resource" path="res://data/resources/mutants/mutant_terminal.tres" id="7_mahlt"]
+[ext_resource type="Script" path="res://scripts/data/game_config.gd" id="8_iqlhq"]
+
+[resource]
+script = ExtResource("8_iqlhq")
+starting_lives = 3
+score_per_chicken = 1
+first_spawn_delay_sec = 2.0
+spawn_interval_start_sec = 5.5
+spawn_interval_min_sec = 3.0
+spawn_interval_reduction_per_score_sec = 0.15
+belt_speed_base = 7.5
+belt_speed_per_score = 0.25
+spawn_x = 12.0
+machine_zone_min = 37.0
+machine_zone_max = 63.0
+dispatch_x = 88.0
+clamp_time_sec = 12.0
+penalty_dna_sec = 1.5
+penalty_rhythm_sec = 1.2
+penalty_alchemy_sec = 1.5
+penalty_terminal_sec = 1.0
+dna_tolerance = 8
+rhythm_required_hits = 3
+rhythm_needle_speed_base = 108.0
+rhythm_needle_speed_per_hit = 27.0
+rhythm_zone_start = 38.0
+rhythm_zone_end = 62.0
+alchemy_recipe_length = 4
+terminal_sequence_length = 5
+chicken_sprite = ExtResource("1_37fhr")
+chicken_label = "AYAM MURNI"
+mutant_types = Array[ExtResource("2_b1ttv")]([ExtResource("3_4ygnh"), ExtResource("4_yy43k"), ExtResource("5_ptlfq"), ExtResource("6_xskn0"), ExtResource("7_mahlt")])

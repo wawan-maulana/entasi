@@ -1,0 +1,73 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/minigames/terminal_slot.gd" id="1_m1ljs"]
+[ext_resource type="Script" path="res://scripts/utilities/arrow_icon.gd" id="2_5q5hc"]
+[ext_resource type="Texture2D" path="res://assets/ui/arrow_up.png" id="3_t55xd"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e4n2n"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.0588235, 0.0901961, 0.164706, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.0156863, 0.470588, 0.341176, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kyadr"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.96, 0.62, 0.04, 0.3)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.984314, 0.74902, 0.141176, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nop4m"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.0627451, 0.72549, 0.505882, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.654902, 0.952941, 0.815686, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="TerminalSlot" type="Panel"]
+custom_minimum_size = Vector2(50, 50)
+theme_override_styles/panel = SubResource("StyleBoxFlat_e4n2n")
+script = ExtResource("1_m1ljs")
+style_pending = SubResource("StyleBoxFlat_e4n2n")
+style_current = SubResource("StyleBoxFlat_kyadr")
+style_done = SubResource("StyleBoxFlat_nop4m")
+done_icon_alpha = 0.5
+
+[node name="Icon" type="Control" parent="."]
+custom_minimum_size = Vector2(28, 28)
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("2_5q5hc")
+direction = Vector2(0, -1)
+color = Color(0.654902, 0.952941, 0.815686, 1)
+texture = ExtResource("3_t55xd")

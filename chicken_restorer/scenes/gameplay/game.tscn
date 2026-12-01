@@ -1,0 +1,148 @@
+[gd_scene load_steps=17 format=3]
+
+[ext_resource type="Script" path="res://scripts/gameplay/game_controller.gd" id="1_8lv3r"]
+[ext_resource type="Resource" path="res://data/resources/game_config.tres" id="2_kek3f"]
+[ext_resource type="PackedScene" path="res://scenes/objects/mutant.tscn" id="3_qeaet"]
+[ext_resource type="PackedScene" path="res://scenes/ui/legend_item.tscn" id="4_245h5"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/factory_bg.png" id="5_eckd3"]
+[ext_resource type="PackedScene" path="res://scenes/effects/fx_spawn.tscn" id="5_veimp"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="6_fqkh8"]
+[ext_resource type="PackedScene" path="res://scenes/effects/fx_success.tscn" id="6_riguj"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/factory_view.tscn" id="7_7r5bm"]
+[ext_resource type="PackedScene" path="res://scenes/effects/fx_dispatch.tscn" id="7_mx744"]
+[ext_resource type="PackedScene" path="res://scenes/effects/fx_hit.tscn" id="8_ak6f5"]
+[ext_resource type="PackedScene" path="res://scenes/ui/monitor.tscn" id="8_xuj5k"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="9_8lug7"]
+[ext_resource type="Texture2D" path="res://assets/particles/soft_dot.png" id="10_4d2o5"]
+[ext_resource type="PackedScene" path="res://scenes/ui/game_over.tscn" id="10_hu12m"]
+[ext_resource type="Texture2D" path="res://assets/ui/vignette.png" id="13_osruy"]
+
+[node name="Game" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_8lv3r")
+config = ExtResource("2_kek3f")
+mutant_scene = ExtResource("3_qeaet")
+legend_item_scene = ExtResource("4_245h5")
+main_menu_scene = "res://scenes/main/main_menu.tscn"
+spawn_fx_scene = ExtResource("5_veimp")
+success_fx_scene = ExtResource("6_riguj")
+dispatch_fx_scene = ExtResource("7_mx744")
+hit_fx_scene = ExtResource("8_ak6f5")
+shake_on_hit = 14.0
+shake_on_success = 5.0
+hit_stop_time = 0.1
+damage_flash_alpha = 0.7
+msg_start = "Shift dimulai! Awasi mutan yang keluar dari Inkubator kiri!"
+msg_chicken_shipped = "Ayam murni berhasil dikirim! (+%d Skor)"
+msg_mutant_escaped = "BAHAYA! %s masuk ke Pintu Kirim! (-1 Nyawa)"
+msg_no_mutant = "Belum ada mutan di zona mesin tengah!"
+msg_clamp_lost = "Penjepit mesin lepas! Mutan terlepas sebelum selesai!"
+msg_restored = "Berhasil! Mutan telah dikembalikan ke bentuk Ayam Murni!"
+popup_restored = "SUKSES!"
+popup_score = "+%d"
+popup_hit = "-1 NYAWA"
+popup_good_color = Color(0.431373, 0.905882, 0.717647, 1)
+popup_bad_color = Color(0.984314, 0.443137, 0.521569, 1)
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("5_eckd3")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="AmbientDust" type="CPUParticles2D" parent="."]
+position = Vector2(640, 360)
+amount = 36
+lifetime = 9.0
+preprocess = 9.0
+texture = ExtResource("10_4d2o5")
+emission_shape = 3
+emission_rect_extents = Vector2(640, 360)
+direction = Vector2(0, -1)
+spread = 25.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 6.0
+initial_velocity_max = 18.0
+scale_amount_min = 0.3
+scale_amount_max = 0.9
+color = Color(0.6, 0.95, 0.8, 0.28)
+
+[node name="Vignette" type="TextureRect" parent="."]
+self_modulate = Color(0, 0, 0, 0.5)
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("13_osruy")
+expand_mode = 1
+
+[node name="Margin" type="MarginContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="Content" type="VBoxContainer" parent="Margin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Hud" parent="Margin/Content" instance=ExtResource("6_fqkh8")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="FactoryView" parent="Margin/Content" instance=ExtResource("7_7r5bm")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="TipLabel" type="Label" parent="Margin/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.580392, 0.639216, 0.721569, 1)
+text = "Tips: klik AKSES MONITOR (atau tekan SPASI / ENTER) saat mutan berada di zona mesin tengah!"
+
+[node name="Legend" type="HBoxContainer" parent="Margin/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="DamageFlash" type="TextureRect" parent="."]
+unique_name_in_owner = true
+self_modulate = Color(1, 0.1, 0.1, 1)
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("13_osruy")
+expand_mode = 1
+
+[node name="Monitor" parent="." instance=ExtResource("8_xuj5k")]
+unique_name_in_owner = true
+layout_mode = 1
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PauseMenu" parent="." instance=ExtResource("9_8lug7")]
+unique_name_in_owner = true
+layout_mode = 1
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="GameOver" parent="." instance=ExtResource("10_hu12m")]
+unique_name_in_owner = true
+layout_mode = 1
+grow_horizontal = 2
+grow_vertical = 2
